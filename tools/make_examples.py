@@ -170,8 +170,11 @@ def make_brush_pictures(brushes) -> None:
 def make_palette_pictures() -> None:
     import json
 
-    pkg = PKG / "winter-palettes"
-    pals = [json.loads(p.read_text()) for p in sorted((pkg / "palettes").glob("*.json"))]
+    pkg = PKG / "winter-colours"
+    pals = []
+    for p in sorted((pkg / "composites").glob("*.json")):
+        sat = json.loads(p.read_text())["nodes"]["satmap"]["params"]
+        pals.append({"ground": [[g["at"], g["color"]] for g in sat["ground"]], "rock": [[g["at"], g["color"]] for g in sat["rock"]]})
 
     def hexc(s):
         return tuple(int(s[k:k + 2], 16) for k in (1, 3, 5))

@@ -1,0 +1,132 @@
+{
+  "label": "Frozen Coast",
+  "category": "Color",
+  "summary": "A grey shore, grey grass, snow above, dark slate cliffs and icy peaks: SatMap with the Frozen Coast colours.",
+  "inputs": [
+    {
+      "name": "height",
+      "label": "Height",
+      "type": "height",
+      "help": "The relief to colour."
+    },
+    {
+      "name": "flow",
+      "label": "Flow",
+      "type": "mask",
+      "optional": true,
+      "help": "Where water runs (an Erosion node's Flow): darkened toward the gully colour."
+    },
+    {
+      "name": "wear",
+      "label": "Wear",
+      "type": "mask",
+      "optional": true,
+      "help": "Where the ground was worn away: rock shows."
+    },
+    {
+      "name": "deposition",
+      "label": "Deposition",
+      "type": "mask",
+      "optional": true,
+      "help": "Where sediment settled: the sediment colour."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "color",
+      "label": "Colour",
+      "from": "satmap.color"
+    },
+    {
+      "name": "rock",
+      "label": "Rock",
+      "from": "satmap.rock"
+    }
+  ],
+  "exposed": [
+    {
+      "name": "shift",
+      "label": "Shift",
+      "help": "Moves every colour up (negative) or down the slopes: snow lower, grass higher.",
+      "targets": [
+        "satmap.shift"
+      ]
+    },
+    {
+      "name": "rock_from",
+      "label": "Rock from",
+      "help": "The slope where the rock starts to show.",
+      "targets": [
+        "satmap.rock_from"
+      ]
+    },
+    {
+      "name": "variation",
+      "label": "Variation",
+      "help": "How much the colours and the rock's edge vary from place to place.",
+      "targets": [
+        "satmap.variation"
+      ]
+    },
+    {
+      "name": "seed",
+      "label": "Seed",
+      "help": "Another seed gives another variation of the same colours.",
+      "targets": [
+        "satmap.seed"
+      ]
+    }
+  ],
+  "nodes": {
+    "satmap": {
+      "type": "color.satmap",
+      "inputs": {
+        "height": "in.height",
+        "flow": "in.flow",
+        "wear": "in.wear",
+        "deposition": "in.deposition"
+      },
+      "params": {
+        "palette": "custom",
+        "ground": [
+          {
+            "at": 0.0,
+            "color": "#cfd8d4"
+          },
+          {
+            "at": 0.08,
+            "color": "#7b8a7c"
+          },
+          {
+            "at": 0.4,
+            "color": "#9aa39a"
+          },
+          {
+            "at": 0.6,
+            "color": "#e3e8ec"
+          },
+          {
+            "at": 1.0,
+            "color": "#f7f9fb"
+          }
+        ],
+        "rock": [
+          {
+            "at": 0.0,
+            "color": "#3f4448"
+          },
+          {
+            "at": 0.5,
+            "color": "#5d6368"
+          },
+          {
+            "at": 1.0,
+            "color": "#8b9196"
+          }
+        ],
+        "sediment": "#b9c3c6",
+        "gully": "#2b3034"
+      }
+    }
+  }
+}

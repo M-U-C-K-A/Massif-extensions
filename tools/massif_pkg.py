@@ -554,8 +554,13 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
             rep.error("schematics belong under village/", f)
     elif kind == "graph-template":
         graphs = [f for f in under("graphs") if f.endswith(".terrain.json")]
-        if not graphs:
-            rep.error("a graph template holds its graphs under graphs/, as *.terrain.json")
+        composites = [f for f in under("composites") if f.endswith(".json")]
+        if not graphs and not composites:
+            rep.error("node graphs are graphs under graphs/ (*.terrain.json) or composites under composites/ (*.json)")
+        for f in composites:
+            c = load_json(rep, pkg / f, f)
+            if c is not None and not (isinstance(c, dict) and isinstance(c.get("label"), str) and isinstance(c.get("nodes"), dict)):
+                rep.error("is not a composite: a label and nodes, as Massif's own composites are written", f)
         for f in graphs:
             g = load_json(rep, pkg / f, f)
             if g is not None and not (isinstance(g, dict) and isinstance(g.get("nodes"), dict) and "format" in g):
