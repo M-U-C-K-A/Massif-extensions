@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-02T21:31:09Z",
+ "generated": "2026-12-02T21:32:53Z",
  "packages": [
   {
    "id": "massif.christmas-brushes",
@@ -58,7 +58,7 @@
      "minecraft": ">=1.20.0",
      "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.christmas-market/0.1.0/README.md",
      "certified": false,
-     "yanked": false
+     "yanked": true
     }
    ],
    "kind": "village-pack",
