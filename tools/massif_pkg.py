@@ -38,7 +38,9 @@ FORMAT = 1
 KINDS = ["village-pack", "architecture-pack", "structure", "brush-pack", "tree-pack", "material-pack", "preset", "graph-template", "shader", "extension", "map"]
 CODE_KINDS = {"extension", "architecture-pack"}
 # The categories Massif can use now; the others come with later versions.
-SUPPORTED = {"village-pack", "structure", "brush-pack", "tree-pack", "material-pack", "graph-template", "map"}
+SUPPORTED = {"structure", "brush-pack", "tree-pack", "material-pack", "graph-template", "map"}
+# Those that come with Massif 1.5, whose villages define them.
+WITH_1_5 = {"village-pack", "architecture-pack"}
 PERMISSIONS = ["map.read", "map.write", "terrain.nodes", "world.tools", "export.hooks", "files.pick", "files.saves"]
 
 # Limits, as Massif's own `.massifpack` reader has them.
@@ -566,7 +568,8 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
             if g is not None and not (isinstance(g, dict) and isinstance(g.get("nodes"), dict) and "format" in g):
                 rep.error("is not a terrain graph saved by the Terrain Generator", f)
     if kind not in SUPPORTED and kind in KINDS:
-        rep.error(f"{kind} packages come with a later version of Massif: they cannot be published yet")
+        when = "Massif 1.5" if kind in WITH_1_5 else "a later version of Massif"
+        rep.error(f"{kind} packages come with {when}: they cannot be published yet")
     if kind in CODE_KINDS:
         check_code(rep, pkg, files)
         if not m.get("source"):

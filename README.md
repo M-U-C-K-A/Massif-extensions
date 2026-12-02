@@ -1,8 +1,8 @@
 # Massif extensions
 
 The community packages of [Massif](https://github.com/M-U-C-K-A/Massif), the
-Minecraft map editor: village packs, structures, brushes, trees, materials,
-node graphs and maps. Massif's **Workshop** (its button at the top right,
+Minecraft map editor: brushes, trees, materials, node graphs, structures and
+maps. Massif's **Workshop** (its button at the top right,
 beside Versions) lists everything published here and installs it in one click.
 
 **Using packages?** You need nothing from this page: open Massif's
@@ -60,14 +60,14 @@ manifest):
 
 | Category | `kind` | Put in your folder |
 |---|---|---|
-| Village Packs | `village-pack` | `village/<Theme>/…`: a village pack's themes, type folders of schematics, `village.json` |
 | Structures | `structure` | `structures/…`: schematics (`.schem`, `.nbt`, `.litematic`…) |
 | Brushes | `brush-pack` | `brushes/*.png` (greyscale, white paints) |
 | Trees | `tree-pack` | `pack.massifpack` with object layers of trees (Massif's Packs ▸ Share) |
 | Materials | `material-pack` | `pack.massifpack` with terrains, mixes, ground covers |
 | Node graphs | `graph-template` | `graphs/*.terrain.json`, as the Terrain Generator saves them |
 | Maps | `map` | `map.massif` |
-| Architecture Packs, Presets, Shaders, Extensions | — | come with later versions of Massif |
+| Village Packs, Architecture Packs | — | come with Massif 1.5, whose villages define them |
+| Presets, Shaders, Extensions | — | come with later versions of Massif |
 
 Packs may depend on others (`dependencies`). The full format is in Massif's
 [docs/packages.md](https://github.com/M-U-C-K-A/Massif/blob/main/docs/packages.md).

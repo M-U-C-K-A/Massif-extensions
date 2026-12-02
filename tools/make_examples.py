@@ -305,8 +305,5 @@ def make_village() -> None:
 
 
 if __name__ == "__main__":
-    brushes = make_brushes()
-    make_brush_pictures(brushes)
     make_palette_pictures()
-    make_village()
     print("made the example packages' pictures and structures")
