@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-02T19:17:26Z",
+ "generated": "2026-12-02T21:00:49Z",
  "packages": [
   {
    "id": "massif.christmas-brushes",
@@ -82,6 +82,48 @@
    "official": true
   },
   {
+   "id": "massif.winter-colours",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Winter Colours",
+     "summary": "Three composite nodes that colour a relief for winter: Snowfield, Frozen Coast and Taiga Night, SatMap with their own colour ramps.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.winter-colours-v1.0.0/massif.winter-colours-1.0.0.zip",
+     "sha256": "6bc97b52c2415357b84728c99a08faaba95b32d86de4538a61c051aba8f650b4",
+     "size": 9543,
+     "published": "2026-12-02T21:00:49Z",
+     "icon": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.0.0/icon.png",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.0.0/previews-0.png"
+     ],
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "graph-template",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "christmas",
+    "winter",
+    "snow",
+    "colours",
+    "composites"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Winter Colours",
+   "summary": "Three composite nodes that colour a relief for winter: Snowfield, Frozen Coast and Taiga Night, SatMap with their own colour ramps.",
+   "official": true
+  },
+  {
    "id": "massif.winter-palettes",
    "versions": [
     {
@@ -100,7 +142,7 @@
      ],
      "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-palettes/1.0.0/README.md",
      "certified": false,
-     "yanked": false
+     "yanked": true
     }
    ],
    "kind": "palette-pack",
