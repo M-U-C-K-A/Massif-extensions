@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-02T21:00:49Z",
+ "generated": "2026-12-02T21:30:49Z",
  "packages": [
   {
    "id": "massif.christmas-brushes",
@@ -20,7 +20,7 @@
      ],
      "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.christmas-brushes/1.0.0/README.md",
      "certified": false,
-     "yanked": false
+     "yanked": true
     }
    ],
    "kind": "brush-pack",
@@ -79,6 +79,48 @@
    "latest": "0.1.0",
    "name": "Christmas Market",
    "summary": "Striped market stalls, lampposts and a decorated tree round the square of a winter village. Early version.",
+   "official": true
+  },
+  {
+   "id": "massif.winter-brushes",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Winter Brushes",
+     "summary": "Snow, ice, frost and conifers: a snowflake, a fir, a snow drift, frost crystals, cracked ice and a wind-carved cornice.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.winter-brushes-v1.0.0/massif.winter-brushes-1.0.0.zip",
+     "sha256": "6901061d2fee9600dbec737961b52581c3ac6c920fafe2e06d29e27a0e206414",
+     "size": 220337,
+     "published": "2026-12-02T21:30:49Z",
+     "icon": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-brushes/1.0.0/icon.png",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-brushes/1.0.0/previews-0.png"
+     ],
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-brushes/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "brush-pack",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "winter",
+    "snow",
+    "ice",
+    "frost",
+    "conifers"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Winter Brushes",
+   "summary": "Snow, ice, frost and conifers: a snowflake, a fir, a snow drift, frost crystals, cracked ice and a wind-carved cornice.",
    "official": true
   },
   {
