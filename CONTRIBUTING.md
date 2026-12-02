@@ -19,10 +19,10 @@ Thank you for making something for Massif. This page is the rules; the
 ## Licences
 
 `licence` is an SPDX identifier. The check accepts the Creative Commons
-licences (`CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, and their NC and ND forms),
-the usual open source ones (`MIT`, `Apache-2.0`, `MPL-2.0`, `BSD-3-Clause`,
-`GPL-3.0-or-later`…) and `LicenseRef-Proprietary` (use, do not
-redistribute). Good choices: `CC-BY-4.0` for builds and pictures, `MIT` for
+licences (`CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`,
+and their NC forms) and the usual open source ones (`MIT`, `Apache-2.0`,
+`MPL-2.0`, `BSD-3-Clause`, `GPL-3.0-or-later`…): licences that let others
+share the package again. NoDerivatives and "use only" licences are refused. Good choices: `CC-BY-4.0` for builds and pictures, `MIT` for
 code, `CC0-1.0` to give it away.
 
 ## Namespaces
@@ -30,7 +30,8 @@ code, `CC0-1.0` to give it away.
 The first part of an id is a namespace, held by the GitHub accounts
 `namespaces.json` lists. Claim one in your first pull request; the check
 refuses a package under a namespace you do not hold. `massif` is Massif's
-own.
+own, and `reserved.json` keeps a few names for known creators and mods: a
+maintainer hands one over to its owner.
 
 ## Versions
 

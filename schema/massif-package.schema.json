@@ -37,7 +37,7 @@
       }
     },
     "licence": {
-      "description": "An SPDX identifier or expression, or LicenseRef-Proprietary.",
+      "description": "An SPDX identifier or expression of a licence that allows redistribution.",
       "type": "string",
       "pattern": "^[A-Za-z0-9.+-]+(?: (?:OR|AND|WITH) [A-Za-z0-9.+-]+)*$"
     },

@@ -60,13 +60,12 @@ TAG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,23}$")
 GITHUB_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 MOD_RE = re.compile(r"^[a-z0-9_.-]{1,64}$")
 
-# Licences the check accepts: OSI and Creative Commons ones creators use, and
-# LicenseRef-Proprietary for "use, do not redistribute".
+# Licences the check accepts: OSI and Creative Commons ones that let others
+# share the package again (no NoDerivatives, no "use only").
 LICENCES = {
-    "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "CC-BY-ND-4.0", "CC-BY-NC-ND-4.0",
+    "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0",
     "CC-BY-3.0", "CC-BY-SA-3.0", "MIT", "MIT-0", "Apache-2.0", "MPL-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unlicense", "0BSD",
     "GPL-3.0-only", "GPL-3.0-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later", "AGPL-3.0-only", "AGPL-3.0-or-later", "Zlib",
-    "LicenseRef-Proprietary",
 }
 
 # Files a package may hold, whatever its kind, and those of each kind.
@@ -616,7 +615,11 @@ def check_registry(rep: Report, pkg: Path, m: dict, index: dict, author: str | N
     owners_file = ROOT / "namespaces.json"
     if author and owners_file.is_file():
         owners = json.loads(owners_file.read_text()).get("namespaces", {})
-        if ns in owners and author.lower() not in [o.lower() for o in owners[ns]]:
+        reserved_file = ROOT / "reserved.json"
+        reserved = json.loads(reserved_file.read_text()).get("reserved", {}) if reserved_file.is_file() else {}
+        if ns in reserved and ns not in owners:
+            rep.error(f"the namespace \"{ns}\" is kept for {reserved[ns]}: ask a maintainer if it is yours")
+        elif ns in owners and author.lower() not in [o.lower() for o in owners[ns]]:
             rep.error(f"the namespace \"{ns}\" belongs to {', '.join(owners[ns])}: publish under a namespace of your own")
         elif ns not in owners:
             rep.warn(f"\"{ns}\" is a new namespace: add it to namespaces.json with your GitHub login in this pull request")
