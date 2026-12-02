@@ -1,1 +1,6 @@
-{ "yanked": ["massif.winter-palettes@1.0.0"] }
+{
+ "yanked": [
+  "massif.winter-palettes@1.0.0",
+  "massif.christmas-brushes@1.0.0"
+ ]
+}
