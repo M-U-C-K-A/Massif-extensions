@@ -1,12 +1,12 @@
 # Massif extensions
 
 The community packages of [Massif](https://github.com/M-U-C-K-A/Massif), the
-Minecraft map editor: brushes, SatMap palettes, layer packs, village packs,
-terrain graph templates, scripts and extensions. Massif's **Extensions** page
-lists everything published here and installs it in one click.
+Minecraft map editor: village packs, structures, brushes, trees, materials,
+node graphs and maps. Massif's **Workshop** (its button at the top right,
+beside Versions) lists everything published here and installs it in one click.
 
-**Using packages?** You need nothing from this page: open Massif ▸
-Extensions.
+**Using packages?** You need nothing from this page: open Massif's
+Workshop.
 
 **Making one?** Read on.
 
@@ -26,8 +26,8 @@ Extensions.
      "id": "yournamespace.snowy-peaks",
      "name": "Snowy Peaks",
      "version": "1.0.0",
-     "kind": "palette-pack",
-     "summary": "Two SatMap palettes for high snowy ranges.",
+     "kind": "brush-pack",
+     "summary": "Brushes for high snowy ranges: cornices, couloirs, seracs.",
      "authors": [{ "name": "Your name", "github": "yourlogin" }],
      "licence": "CC-BY-4.0",
      "massif": ">=1.4.0",
@@ -53,19 +53,23 @@ Extensions.
 To **update** a package, raise its `version` and open a pull request again.
 A published version never changes.
 
-## Kinds
+## Categories
 
-| Kind | Put in your folder | Review |
+The Workshop's categories, and what to put in your folder (`kind` in the
+manifest):
+
+| Category | `kind` | Put in your folder |
 |---|---|---|
-| `brush-pack` | `brushes/*.png` (greyscale, white paints) | the check |
-| `palette-pack` | `palettes/*.json`, one SatMap palette each | the check |
-| `layer-pack` | `pack.massifpack`, as Massif's Packs ▸ Share saves it | the check |
-| `village-pack` | `village/…`: a village pack's themes and schematics | the check |
-| `graph-template` | `graphs/*.terrain.json`, as the Terrain Generator saves them | the check |
-| `script` | your Lua script, its name in `entry` | the check; **Certified** on request |
-| `extension` | your Luau code, its name in `entry` | the check; **Certified** on request |
+| Village Packs | `village-pack` | `village/<Theme>/…`: a village pack's themes, type folders of schematics, `village.json` |
+| Structures | `structure` | `structures/…`: schematics (`.schem`, `.nbt`, `.litematic`…) |
+| Brushes | `brush-pack` | `brushes/*.png` (greyscale, white paints) |
+| Trees | `tree-pack` | `pack.massifpack` with object layers of trees (Massif's Packs ▸ Share) |
+| Materials | `material-pack` | `pack.massifpack` with terrains, mixes, ground covers |
+| Node graphs | `graph-template` | `graphs/*.terrain.json`, as the Terrain Generator saves them |
+| Maps | `map` | `map.massif` |
+| Architecture Packs, Presets, Shaders, Extensions | — | come with later versions of Massif |
 
-The full format, every field and every kind, is in Massif's
+Packs may depend on others (`dependencies`). The full format is in Massif's
 [docs/packages.md](https://github.com/M-U-C-K-A/Massif/blob/main/docs/packages.md).
 The examples in [`packages/massif/`](packages/massif) are complete packages
 to copy from.

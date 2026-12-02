@@ -35,8 +35,10 @@ SCHEMA = ROOT / "schema" / "massif-package.schema.json"
 MANIFEST = "massif-package.json"
 FORMAT = 1
 
-KINDS = ["brush-pack", "palette-pack", "layer-pack", "village-pack", "architecture-pack", "graph-template", "script", "extension"]
-CODE_KINDS = {"script", "extension", "architecture-pack"}
+KINDS = ["village-pack", "architecture-pack", "structure", "brush-pack", "tree-pack", "material-pack", "preset", "graph-template", "shader", "extension", "map"]
+CODE_KINDS = {"extension", "architecture-pack"}
+# The categories Massif can use now; the others come with later versions.
+SUPPORTED = {"village-pack", "structure", "brush-pack", "tree-pack", "material-pack", "graph-template", "map"}
 PERMISSIONS = ["map.read", "map.write", "terrain.nodes", "world.tools", "export.hooks", "files.pick", "files.saves"]
 
 # Limits, as Massif's own `.massifpack` reader has them.
@@ -71,14 +73,17 @@ LICENCES = {
 # Files a package may hold, whatever its kind, and those of each kind.
 COMMON_EXT = {".md", ".txt", ".png", ".jpg", ".jpeg", ".json"}
 KIND_EXT = {
-    "brush-pack": set(),
-    "palette-pack": set(),
-    "layer-pack": {".massifpack"},
     "village-pack": {".schem", ".schematic", ".nbt", ".litematic", ".bp"},
     "architecture-pack": {".luau", ".lua", ".schem", ".nbt"},
+    "structure": {".schem", ".schematic", ".nbt", ".litematic", ".bp"},
+    "brush-pack": set(),
+    "tree-pack": {".massifpack"},
+    "material-pack": {".massifpack"},
+    "preset": set(),
     "graph-template": set(),
-    "script": {".luau", ".lua"},
+    "shader": set(),
     "extension": {".luau", ".lua"},
+    "map": {".massif"},
 }
 COMMON_NAMES = {"LICENSE", "LICENCE", "NOTICE", "CHANGELOG"}
 SCHEMATIC_EXT = {".schem", ".schematic", ".nbt", ".litematic", ".bp"}
@@ -299,7 +304,7 @@ def check_manifest(rep: Report, m: dict) -> None:
     else:
         for k in ["entry", "permissions"]:
             if k in m:
-                rep.error(f"\"{k}\" is only for code (script, extension, architecture-pack)", f)
+                rep.error(f"\"{k}\" is only for code (extension, architecture-pack)", f)
     if "content" in m and not isinstance(m["content"], dict):
         rep.error("\"content\" must be an object", f)
     if "icon" in m and not valid_path(m["icon"]):
@@ -497,22 +502,9 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
                 rep.error(f"is {size[1]} × {size[2]}: at most {MAX_BRUSH_SIDE} pixels on a side", f)
             elif size and max(size[1:]) > 1024:
                 rep.warn(f"is {size[1]} × {size[2]}: Massif keeps brushes at 1024 pixels at most", f)
-    elif kind == "palette-pack":
-        pals = [f for f in under("palettes") if f.endswith(".json")]
-        if not pals:
-            rep.error("a palette pack holds its palettes under palettes/, one .json each")
-        names = {}
-        for f in pals:
-            pal = load_json(rep, pkg / f, f, 256 << 10)
-            if pal is not None:
-                check_palette(rep, m, pal, f)
-                if isinstance(pal, dict) and isinstance(pal.get("name"), str):
-                    if pal["name"].lower() in names:
-                        rep.error(f"has the same name as {names[pal['name'].lower()]}", f)
-                    names[pal["name"].lower()] = f
-    elif kind == "layer-pack":
+    elif kind in ("tree-pack", "material-pack"):
         if "pack.massifpack" not in files:
-            rep.error("a layer pack is one file, pack.massifpack, as Packs ▸ Share makes it")
+            rep.error("trees and materials are one file, pack.massifpack, as Packs ▸ Share makes it")
         else:
             try:
                 with zipfile.ZipFile(pkg / "pack.massifpack") as z:
@@ -521,8 +513,23 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
                     man = json.loads(z.read("manifest.json"))
                     if man.get("format") != "massif-pack":
                         rep.error("is not a Massif pack (its manifest's format is not massif-pack)", "pack.massifpack")
+                    content = json.loads(z.read("content.json"))
+                    if kind == "tree-pack" and not content.get("object_layers"):
+                        rep.error("holds no object layer of trees", "pack.massifpack")
+                    if kind == "material-pack" and not (content.get("covers") or content.get("terrains")):
+                        rep.error("holds no terrain or ground cover", "pack.massifpack")
             except (zipfile.BadZipFile, KeyError, json.JSONDecodeError, UnicodeDecodeError):
                 rep.error("is not a .massifpack Massif can read", "pack.massifpack")
+    elif kind == "structure":
+        if not [f for f in under("structures") if Path(f).suffix.lower() in SCHEMATIC_EXT]:
+            rep.error("structures are schematics under structures/")
+        for f in files:
+            if Path(f).suffix.lower() in SCHEMATIC_EXT and not f.startswith("structures/"):
+                rep.error("schematics belong under structures/", f)
+    elif kind == "map":
+        maps = [f for f in files if f.lower().endswith(".massif")]
+        if maps != ["map.massif"]:
+            rep.error("a map package holds one map, map.massif")
     elif kind == "village-pack":
         schems = [f for f in under("village") if Path(f).suffix.lower() in SCHEMATIC_EXT]
         if not schems:
@@ -553,14 +560,8 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
             g = load_json(rep, pkg / f, f)
             if g is not None and not (isinstance(g, dict) and isinstance(g.get("nodes"), dict) and "format" in g):
                 rep.error("is not a terrain graph saved by the Terrain Generator", f)
-    elif kind == "architecture-pack":
-        rep.error("architecture packs come with the Building tool (Massif 1.5): they cannot be published yet")
-    elif kind in ("script", "extension"):
-        entry = m.get("entry")
-        if isinstance(entry, str) and entry not in files:
-            rep.error(f"the entry {entry} is missing")
-        if kind == "extension":
-            rep.warn("the Extension API is not released yet: the package is listed for Massif versions its \"massif\" range names")
+    if kind not in SUPPORTED and kind in KINDS:
+        rep.error(f"{kind} packages come with a later version of Massif: they cannot be published yet")
     if kind in CODE_KINDS:
         check_code(rep, pkg, files)
         if not m.get("source"):

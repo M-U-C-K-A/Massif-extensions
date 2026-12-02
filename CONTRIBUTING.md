@@ -7,7 +7,7 @@ Thank you for making something for Massif. This page is the rules; the
 
 - Your own work, or work whose authors agreed and whose licence allows it.
   Say where it comes from in the README when it builds on someone else's
-  (a schematic you adapted, a palette after a photograph).
+  (a schematic you adapted, a brush after a photograph).
 - Content that works in Massif as it is: no placeholders, no empty packs, no
   "test" packages. An early version is fine when what it holds works and
   its README says what is still to come.
@@ -48,7 +48,7 @@ maintainer hands one over to its owner.
 
 - Every pull request is read by a maintainer before it is merged, at least
   while the repository is young.
-- Code (`script`, `extension`) may ask for a review in its pull request. A
+- Code (`extension`, later) may ask for a review in its pull request. A
   version reviewed is added to `certified.json` with its sha256 and shows as
   **Certified** in Massif.
 - Reports of a broken or harmful package go to the *Report a package* issue

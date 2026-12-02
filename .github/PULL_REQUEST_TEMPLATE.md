@@ -4,7 +4,7 @@
 
 - **Id**: `namespace.name`
 - **Version**:
-- **Kind**: brush-pack / palette-pack / layer-pack / village-pack / graph-template / script / extension
+- **Category** (`kind`): village-pack / structure / brush-pack / tree-pack / material-pack / graph-template / map
 - **New package** or **update of** an existing one:
 
 ## What it is
