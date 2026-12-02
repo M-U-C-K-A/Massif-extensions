@@ -693,13 +693,19 @@ def release_tag(pid: str, version: str) -> str:
 # ------------------------------------------------------------------- index
 
 
-def build_index(site: Path, dist: Path, releases_url: str, pages_url: str) -> int:
+def build_index(site: Path, dist: Path, releases_url: str, pages_url: str, local: bool = False) -> int:
     """Add the packages of the repository that are not in site/index.json yet.
 
     Writes the new zips into dist/ and their list into dist/new.tsv (tag,
     file, title) for the workflow to publish as releases before it pushes
     the index. Versions already in the index are never changed, except for
-    their certified and yanked marks."""
+    their certified and yanked marks.
+
+    With `local`, every location is relative to the index and the zips are
+    written beside it: a test index Massif reads from the disk
+    (MASSIF_PACKAGE_INDEX=site/index.json), with no GitHub at all."""
+    if local:
+        releases_url = pages_url = ""
     index_path = site / "index.json"
     index = load_index(index_path)
     by_id = {p["id"]: p for p in index.get("packages", [])}
@@ -724,6 +730,9 @@ def build_index(site: Path, dist: Path, releases_url: str, pages_url: str) -> in
             continue
         data, sha = pack_bytes(pkg)
         (dist / asset_name(pid, version)).write_bytes(data)
+        if local:
+            (site / asset_name(pid, version)).parent.mkdir(parents=True, exist_ok=True)
+            (site / asset_name(pid, version)).write_bytes(data)
         assets = site / "packages" / pid / version
         if assets.exists():
             shutil.rmtree(assets)
@@ -734,11 +743,11 @@ def build_index(site: Path, dist: Path, releases_url: str, pages_url: str) -> in
             if src:
                 dst = f"{key.replace('/', '-')}{Path(src).suffix.lower()}"
                 shutil.copyfile(pkg / src, assets / dst)
-                pics[key] = f"{pages_url}/packages/{pid}/{version}/{dst}"
+                pics[key] = f"{pages_url}/packages/{pid}/{version}/{dst}".lstrip("/")
         readme = m.get("description")
         if readme is None and (pkg / "README.md").is_file():
             shutil.copyfile(pkg / "README.md", assets / "README.md")
-            readme_url = f"{pages_url}/packages/{pid}/{version}/README.md"
+            readme_url = f"{pages_url}/packages/{pid}/{version}/README.md".lstrip("/")
         else:
             readme_url = None
         v = {
@@ -746,7 +755,7 @@ def build_index(site: Path, dist: Path, releases_url: str, pages_url: str) -> in
             "name": m["name"],
             "summary": m["summary"],
             "massif": m["massif"],
-            "url": f"{releases_url}/{release_tag(pid, version)}/{asset_name(pid, version)}",
+            "url": asset_name(pid, version) if local else f"{releases_url}/{release_tag(pid, version)}/{asset_name(pid, version)}",
             "sha256": sha,
             "size": len(data),
             "published": now,
@@ -879,7 +888,8 @@ def main() -> int:
     i.add_argument("--dist", default="dist")
     i.add_argument("--releases-url", default="https://github.com/M-U-C-K-A/Massif-extensions/releases/download")
     i.add_argument("--pages-url", default="https://m-u-c-k-a.github.io/Massif-extensions")
-    i.set_defaults(func=lambda a: build_index(Path(a.site), Path(a.dist), a.releases_url, a.pages_url))
+    i.add_argument("--local", action="store_true", help="a test index read from the disk: zips beside it, locations relative")
+    i.set_defaults(func=lambda a: build_index(Path(a.site), Path(a.dist), a.releases_url, a.pages_url, a.local))
     args = ap.parse_args()
     return args.func(args)
 
