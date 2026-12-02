@@ -1,0 +1,4 @@
+# Maintainers review everything that is not a package's own folder:
+# tooling, schema, namespaces, certification and yanking.
+*                   @M-U-C-K-A
+/packages/          @M-U-C-K-A

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.christmas-market",
+  "name": "Christmas Market",
+  "version": "0.1.0",
+  "kind": "village-pack",
+  "summary": "Striped market stalls, lampposts and a decorated tree round the square of a winter village. Early version.",
+  "authors": [{ "name": "Massif", "github": "M-U-C-K-A" }],
+  "licence": "CC-BY-4.0",
+  "massif": ">=1.4.0",
+  "minecraft": ">=1.20.0",
+  "tags": ["christmas", "winter", "village", "market"],
+  "dependencies": {},
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

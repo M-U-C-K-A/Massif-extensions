@@ -1,0 +1,5 @@
+{
+  "certified": {
+    "_example": { "sha256": "the sha256 of the reviewed zip, as index.json gives it", "reviewer": "M-U-C-K-A", "date": "2026-12-05", "notes": "keys are id@version" }
+  }
+}

@@ -1,0 +1,54 @@
+# Checks the packages a pull request adds or changes. Runs with the
+# read-only token of pull_request (never pull_request_target): a
+# submission's files are only read, never run.
+name: Check packages
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema==4.23.0
+      - name: Published index
+        run: git show origin/gh-pages:index.json > /tmp/index.json 2>/dev/null || echo '{"format":1,"packages":[]}' > /tmp/index.json
+      - name: What the pull request touches
+        id: scope
+        run: |
+          base=${{ github.event.pull_request.base.sha }}
+          outside=$(git diff --name-only "$base"...HEAD | grep -v -E '^packages/|^namespaces\.json$' || true)
+          if [ -n "$outside" ]; then
+            echo "::warning::This pull request changes files outside packages/ — a maintainer reviews it by hand:"
+            echo "$outside"
+          fi
+          namespaces=$(git diff --name-only "$base"...HEAD | awk -F/ '$1=="packages" && NF>=4 {print $2}' | sort -u)
+          if [ "$(echo "$namespaces" | grep -c .)" -gt 1 ]; then
+            echo "::error::One pull request publishes under one namespace; this one touches: $namespaces"
+            exit 1
+          fi
+          deleted=$(git diff --name-only --diff-filter=D "$base"...HEAD -- 'packages/*/*/massif-package.json')
+          if [ -n "$deleted" ]; then
+            echo "::error::A published package is not deleted: ask a maintainer to yank its versions instead ($deleted)"
+            exit 1
+          fi
+      - name: Check
+        run: |
+          python3 tools/massif_pkg.py check \
+            --changed ${{ github.event.pull_request.base.sha }} \
+            --index /tmp/index.json \
+            --author "${{ github.event.pull_request.user.login }}"
+      # The tools themselves, when a pull request changes them.
+      - name: Self-test
+        run: python3 tools/massif_pkg.py check packages/*/*

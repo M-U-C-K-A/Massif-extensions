@@ -1,0 +1,62 @@
+# Once a pull request is merged: packs every new version, publishes its zip
+# as a release asset, then adds it to index.json on the gh-pages branch,
+# which GitHub Pages serves to Massif. Releases come first, so the index
+# never names a file that is not there yet.
+name: Publish packages
+
+on:
+  push:
+    branches: [main]
+    paths: ["packages/**", "certified.json", "yanked.json", "tools/**", "schema/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema==4.23.0
+      - name: The published site
+        run: |
+          if git ls-remote --exit-code origin gh-pages >/dev/null; then
+            git fetch origin gh-pages
+            git worktree add site origin/gh-pages
+          else
+            git worktree add --detach site
+            git -C site checkout --orphan gh-pages
+            git -C site rm -rf . >/dev/null
+          fi
+      - name: Index
+        run: python3 tools/massif_pkg.py index --site site --dist dist
+      - name: Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while IFS=$'\t' read -r tag file title; do
+            [ -z "$tag" ] && continue
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "::error::$tag exists already: a version is never published twice"
+              exit 1
+            fi
+            gh release create "$tag" "dist/$file" --title "$title" --notes "Package $title. Installed from Massif's Extensions page." --target "$GITHUB_SHA"
+          done < dist/new.tsv
+      - name: Push the index
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "index unchanged"; exit 0; fi
+          git commit -m "Index for ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages
