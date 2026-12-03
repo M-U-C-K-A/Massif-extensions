@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-02T21:32:53Z",
+ "generated": "2026-12-03T17:53:19Z",
  "packages": [
   {
    "id": "massif.christmas-brushes",
@@ -82,6 +82,303 @@
    "official": true
   },
   {
+   "id": "massif.mesa-badlands-brushes",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Mesa & Badlands",
+     "summary": "Six brushes of the arid West: buttes, a stepped mesa, a canyon-cut plateau, hoodoos and a layered escarpment.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.mesa-badlands-brushes-v1.0.0/massif.mesa-badlands-brushes-1.0.0.zip",
+     "sha256": "550fbc7032e2af758f4dd396e53b41238b740929f48317caa7d080d9a78ae58d",
+     "size": 1518757,
+     "published": "2026-12-03T17:53:19Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.mesa-badlands-brushes/1.0.0/previews-0.png"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.mesa-badlands-brushes/1.0.0/cover.png",
+      "facts": [
+       "6 brushes",
+       "512 × 512, 16-bit"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.mesa-badlands-brushes/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "brush-pack",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "mesa",
+    "badlands",
+    "canyon",
+    "desert",
+    "brushes"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Mesa & Badlands",
+   "summary": "Six brushes of the arid West: buttes, a stepped mesa, a canyon-cut plateau, hoodoos and a layered escarpment.",
+   "official": true
+  },
+  {
+   "id": "massif.mountains-brushes",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Mountains",
+     "summary": "Six mountain brushes: a ridged peak, a long range, gentle hills, an eroded dome, a cliffed ridge and a many-peaked massif.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.mountains-brushes-v1.0.0/massif.mountains-brushes-1.0.0.zip",
+     "sha256": "708d7aae82fbae8096e9167290d99e986f440f687e85ab1d52bcb8950a069e5c",
+     "size": 1536252,
+     "published": "2026-12-03T17:53:19Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.mountains-brushes/1.0.0/previews-0.png"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.mountains-brushes/1.0.0/cover.png",
+      "facts": [
+       "6 brushes",
+       "512 × 512, 16-bit"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.mountains-brushes/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "brush-pack",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "mountains",
+    "peaks",
+    "hills",
+    "relief",
+    "brushes"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Mountains",
+   "summary": "Six mountain brushes: a ridged peak, a long range, gentle hills, an eroded dome, a cliffed ridge and a many-peaked massif.",
+   "official": true
+  },
+  {
+   "id": "massif.northern-woods",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Northern Woods",
+     "summary": "Five layers of cold-climate trees grown with Massif's tree tools: tall and snow-bent spruces, winter birches, frozen snags and old firs.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.northern-woods-v1.0.0/massif.northern-woods-1.0.0.zip",
+     "sha256": "2c68f60b024913580ebe922ab6bc275de4f3b420edde860175968a532169638f",
+     "size": 63784,
+     "published": "2026-12-03T17:53:19Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.northern-woods/1.0.0/previews-0.png"
+     ],
+     "cover": {
+      "show": "Tall spruce",
+      "facts": [
+       "5 tree layers",
+       "30 trees",
+       "Spruce, birch, fir"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.northern-woods/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "tree-pack",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "winter",
+    "trees",
+    "spruce",
+    "birch",
+    "taiga"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Northern Woods",
+   "summary": "Five layers of cold-climate trees grown with Massif's tree tools: tall and snow-bent spruces, winter birches, frozen snags and old firs.",
+   "official": true
+  },
+  {
+   "id": "massif.showcase-a-z",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Showcase A–Z",
+     "summary": "A finished map of 2048 × 12288 blocks: a sand sea, canyons, a coast with islands, green hills, the Alps, tundra and a volcano.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.showcase-a-z-v1.0.0/massif.showcase-a-z-1.0.0.zip",
+     "sha256": "dd29135226af1b1ecaf8d913891c39c15adc591a1570a013515b03f7019a64d6",
+     "size": 19476971,
+     "published": "2026-12-03T17:53:19Z",
+     "minecraft": ">=1.21.0",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z/1.0.0/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z/1.0.0/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z/1.0.0/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z/1.0.0/previews-3.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z/1.0.0/previews-4.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z/1.0.0/previews-5.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "2048 × 2048",
+       "Six landscapes"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "map",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "showcase",
+    "journey",
+    "desert",
+    "canyon",
+    "islands",
+    "alps",
+    "volcano"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Showcase A–Z",
+   "summary": "A finished map of 2048 × 12288 blocks: a sand sea, canyons, a coast with islands, green hills, the Alps, tundra and a volcano.",
+   "official": true
+  },
+  {
+   "id": "massif.showcase-a-z-graph",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Showcase A–Z Graph",
+     "summary": "The terrain graph of the Showcase A–Z map: seven landscapes in a strip, each blended into the next through frayed seams.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.showcase-a-z-graph-v1.0.0/massif.showcase-a-z-graph-1.0.0.zip",
+     "sha256": "3f3d2fb9a39a04b9a16fad5a9075d3cb187a9b850d479c288511020a0260e9fe",
+     "size": 1065121,
+     "published": "2026-12-03T17:53:19Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z-graph/1.0.0/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z-graph/1.0.0/previews-1.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "Whole graph",
+       "Quick start"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z-graph/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "graph-template",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "showcase",
+    "journey",
+    "graph",
+    "erosion",
+    "rivers",
+    "volcano"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Showcase A–Z Graph",
+   "summary": "The terrain graph of the Showcase A–Z map: seven landscapes in a strip, each blended into the next through frayed seams.",
+   "official": true
+  },
+  {
+   "id": "massif.volcanic-brushes",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Volcanic",
+     "summary": "Six volcanic landforms: a stratovolcano, a caldera, a cinder cone, a shield volcano, a fissure chain and a maar.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.volcanic-brushes-v1.0.0/massif.volcanic-brushes-1.0.0.zip",
+     "sha256": "151507d360e3ebee2f252e081a1fc3bf4bfdffba33080f8a8969948968a380a5",
+     "size": 1244149,
+     "published": "2026-12-03T17:53:19Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.volcanic-brushes/1.0.0/previews-0.png"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.volcanic-brushes/1.0.0/cover.png",
+      "facts": [
+       "6 brushes",
+       "512 × 512, 16-bit"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.volcanic-brushes/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "brush-pack",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "volcano",
+    "volcanic",
+    "lava",
+    "crater",
+    "brushes"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Volcanic",
+   "summary": "Six volcanic landforms: a stratovolcano, a caldera, a cinder cone, a shield volcano, a fissure chain and a maar.",
+   "official": true
+  },
+  {
    "id": "massif.winter-brushes",
    "versions": [
     {
@@ -99,7 +396,7 @@
      ],
      "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-brushes/1.0.0/README.md",
      "certified": false,
-     "yanked": false
+     "yanked": true
     }
    ],
    "kind": "brush-pack",
@@ -127,6 +424,29 @@
    "id": "massif.winter-colours",
    "versions": [
     {
+     "version": "1.1.0",
+     "name": "Winter Colours",
+     "summary": "Three composite nodes that colour a relief for winter and lay its blocks: Snowfield, Frozen Coast and Taiga Night.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.winter-colours-v1.1.0/massif.winter-colours-1.1.0.zip",
+     "sha256": "715cecd23caea9c208ec1f3aa2a7584873ab50f1cd7c04049a726ccf63f0101d",
+     "size": 1314899,
+     "published": "2026-12-03T17:53:19Z",
+     "icon": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.1.0/icon.png",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.1.0/previews-0.png"
+     ],
+     "cover": {
+      "facts": [
+       "3 composites",
+       "Colours + blocks"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.1.0/README.md",
+     "certified": false,
+     "yanked": false
+    },
+    {
      "version": "1.0.0",
      "name": "Winter Colours",
      "summary": "Three composite nodes that colour a relief for winter: Snowfield, Frozen Coast and Taiga Night, SatMap with their own colour ramps.",
@@ -153,16 +473,159 @@
    ],
    "licence": "CC0-1.0",
    "tags": [
-    "christmas",
     "winter",
     "snow",
     "colours",
+    "satmap",
     "composites"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.0.0",
+   "latest": "1.1.0",
    "name": "Winter Colours",
-   "summary": "Three composite nodes that colour a relief for winter: Snowfield, Frozen Coast and Taiga Night, SatMap with their own colour ramps.",
+   "summary": "Three composite nodes that colour a relief for winter and lay its blocks: Snowfield, Frozen Coast and Taiga Night.",
+   "official": true
+  },
+  {
+   "id": "massif.winter-glacial-brushes",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Winter",
+     "summary": "Six winter and glacial brushes: a horn peak, a drumlin, an end moraine, sastrugi, a snow drift and a snowflake in low relief.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.winter-glacial-brushes-v1.0.0/massif.winter-glacial-brushes-1.0.0.zip",
+     "sha256": "39faa907946f97093fd37e2928a91cbd5a82635198dfd9ae10a0a5632c461633",
+     "size": 1000794,
+     "published": "2026-12-03T17:53:19Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-glacial-brushes/1.0.0/previews-0.png"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-glacial-brushes/1.0.0/cover.png",
+      "facts": [
+       "6 brushes",
+       "512 × 512, 16-bit"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-glacial-brushes/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "brush-pack",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "winter",
+    "glacial",
+    "snow",
+    "ice",
+    "brushes"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Winter",
+   "summary": "Six winter and glacial brushes: a horn peak, a drumlin, an end moraine, sastrugi, a snow drift and a snowflake in low relief.",
+   "official": true
+  },
+  {
+   "id": "massif.winter-ground",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Winter Ground",
+     "summary": "Five winter ground mixes and three ground covers: packed snow, scree, tundra, lake ice, icy strata, drifts, shrubs, hoarfrost.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.winter-ground-v1.0.0/massif.winter-ground-1.0.0.zip",
+     "sha256": "6224aca2d5e87af3bd06daf5f18b8f6d97515113945de19925d7fa93f184ba1b",
+     "size": 6999,
+     "published": "2026-12-03T17:53:19Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-ground/1.0.0/previews-0.png"
+     ],
+     "cover": {
+      "facts": [
+       "5 mixes",
+       "3 ground covers"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-ground/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "material-pack",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "winter",
+    "snow",
+    "ice",
+    "ground",
+    "materials"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Winter Ground",
+   "summary": "Five winter ground mixes and three ground covers: packed snow, scree, tundra, lake ice, icy strata, drifts, shrubs, hoarfrost.",
+   "official": true
+  },
+  {
+   "id": "massif.winter-outpost",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Winter Outpost",
+     "summary": "Six small snowbound structures: a trapper's cabin, a watchtower, an ice-fishing hut, a frozen ruin, a cairn and a wayside shrine.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.winter-outpost-v1.0.0/massif.winter-outpost-1.0.0.zip",
+     "sha256": "bde3188664e9ade5dbf2b5450ba3a017facd6d1e20f7870227544ac78aa26c0d",
+     "size": 9634,
+     "published": "2026-12-03T17:53:19Z",
+     "minecraft": ">=1.21.0",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-outpost/1.0.0/previews-0.png"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-outpost/1.0.0/cover.schem",
+      "facts": [
+       "6 structures",
+       "Sponge schematics"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-outpost/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "structure",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "winter",
+    "structures",
+    "cabin",
+    "outpost"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Winter Outpost",
+   "summary": "Six small snowbound structures: a trapper's cabin, a watchtower, an ice-fishing hut, a frozen ruin, a cairn and a wayside shrine.",
    "official": true
   },
   {
@@ -206,6 +669,52 @@
    "latest": "1.0.0",
    "name": "Winter Palettes",
    "summary": "Three SatMap palettes for snowy ranges: Snowfield, Frozen Coast and Taiga Night, with the blocks Apply lays.",
+   "official": true
+  },
+  {
+   "id": "massif.winter-patterns",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Winter Patterns",
+     "summary": "Six grounds for the Pattern tool: snowfield, tundra, windswept ridge, thaw, ice floes and a frozen path, all of vanilla terrains.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.winter-patterns-v1.0.0/massif.winter-patterns-1.0.0.zip",
+     "sha256": "9bf2cbd7e84be10d3dd021992699ac9953892b9d666ba5626e8de6bc4c685671",
+     "size": 98753,
+     "published": "2026-12-03T17:53:19Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-patterns/1.0.0/previews-0.png"
+     ],
+     "cover": {
+      "facts": [
+       "6 Pattern grounds",
+       "Vanilla terrains"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-patterns/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "preset",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "winter",
+    "snow",
+    "pattern",
+    "presets"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Winter Patterns",
+   "summary": "Six grounds for the Pattern tool: snowfield, tundra, windswept ridge, thaw, ice floes and a frozen path, all of vanilla terrains.",
    "official": true
   }
  ]
