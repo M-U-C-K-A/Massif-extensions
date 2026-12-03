@@ -64,10 +64,11 @@ manifest):
 | Brushes | `brush-pack` | `brushes/*.png` (greyscale, white paints) |
 | Trees | `tree-pack` | `pack.massifpack` with object layers of trees (Massif's Packs ▸ Share) |
 | Materials | `material-pack` | `pack.massifpack` with terrains, mixes, ground covers |
-| Node graphs | `graph-template` | `graphs/*.terrain.json`, as the Terrain Generator saves them |
+| Presets | `preset` | `presets/pattern/*.json`: grounds of the Pattern tool (a name, a pattern, terrains and their weights) |
+| Node graphs | `graph-template` | `graphs/*.terrain.json`, as the Terrain Generator saves them; composite nodes under `composites/*.json` |
 | Maps | `map` | `map.massif` |
 | Village Packs, Architecture Packs | — | come with Massif 1.5, whose villages define them |
-| Presets, Shaders, Extensions | — | come with later versions of Massif |
+| Shaders, Extensions | — | come with later versions of Massif |
 
 Packs may depend on others (`dependencies`). The full format is in Massif's
 [docs/packages.md](https://github.com/M-U-C-K-A/Massif/blob/main/docs/packages.md).

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.showcase-a-z-graph",
+  "name": "Showcase A–Z Graph",
+  "version": "1.0.0",
+  "kind": "graph-template",
+  "summary": "The terrain graph of the Showcase A–Z map: seven landscapes in a strip, each blended into the next through frayed seams.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "showcase",
+    "journey",
+    "graph",
+    "erosion",
+    "rivers",
+    "volcano"
+  ],
+  "previews": [
+    "previews/1.jpg",
+    "previews/2.jpg"
+  ],
+  "cover": {
+    "facts": [
+      "Whole graph",
+      "Quick start"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

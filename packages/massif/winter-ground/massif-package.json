@@ -1,0 +1,34 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.winter-ground",
+  "name": "Winter Ground",
+  "version": "1.0.0",
+  "kind": "material-pack",
+  "summary": "Five winter ground mixes and three ground covers: packed snow, scree, tundra, lake ice, icy strata, drifts, shrubs, hoarfrost.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "winter",
+    "snow",
+    "ice",
+    "ground",
+    "materials"
+  ],
+  "previews": [
+    "previews/1.png"
+  ],
+  "cover": {
+    "facts": [
+      "5 mixes",
+      "3 ground covers"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

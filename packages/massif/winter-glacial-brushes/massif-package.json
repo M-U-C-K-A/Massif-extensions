@@ -1,0 +1,35 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.winter-glacial-brushes",
+  "name": "Winter",
+  "version": "1.0.0",
+  "kind": "brush-pack",
+  "summary": "Six winter and glacial brushes: a horn peak, a drumlin, an end moraine, sastrugi, a snow drift and a snowflake in low relief.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "winter",
+    "glacial",
+    "snow",
+    "ice",
+    "brushes"
+  ],
+  "previews": [
+    "previews/1.png"
+  ],
+  "cover": {
+    "show": "brushes/horn-peak.png",
+    "facts": [
+      "6 brushes",
+      "512 × 512, 16-bit"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

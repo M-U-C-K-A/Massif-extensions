@@ -3,9 +3,9 @@
   "format": 1,
   "id": "massif.winter-colours",
   "name": "Winter Colours",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "graph-template",
-  "summary": "Three composite nodes that colour a relief for winter: Snowfield, Frozen Coast and Taiga Night, SatMap with their own colour ramps.",
+  "summary": "Three composite nodes that colour a relief for winter and lay its blocks: Snowfield, Frozen Coast and Taiga Night.",
   "authors": [
     {
       "name": "Massif",
@@ -15,15 +15,21 @@
   "licence": "CC0-1.0",
   "massif": ">=1.4.0",
   "tags": [
-    "christmas",
     "winter",
     "snow",
     "colours",
+    "satmap",
     "composites"
   ],
   "icon": "icon.png",
   "previews": [
     "previews/1.png"
   ],
+  "cover": {
+    "facts": [
+      "3 composites",
+      "Colours + blocks"
+    ]
+  },
   "source": "https://github.com/M-U-C-K-A/Massif-extensions"
 }

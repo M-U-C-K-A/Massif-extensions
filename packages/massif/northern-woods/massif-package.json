@@ -1,0 +1,36 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.northern-woods",
+  "name": "Northern Woods",
+  "version": "1.0.0",
+  "kind": "tree-pack",
+  "summary": "Five layers of cold-climate trees grown with Massif's tree tools: tall and snow-bent spruces, winter birches, frozen snags and old firs.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "winter",
+    "trees",
+    "spruce",
+    "birch",
+    "taiga"
+  ],
+  "previews": [
+    "previews/1.png"
+  ],
+  "cover": {
+    "show": "Tall spruce",
+    "facts": [
+      "5 tree layers",
+      "30 trees",
+      "Spruce, birch, fir"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

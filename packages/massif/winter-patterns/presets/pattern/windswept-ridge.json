@@ -1,0 +1,30 @@
+{
+  "name": "Windswept ridge",
+  "pattern": {
+    "kind": "Stripes",
+    "noise": "Perlin",
+    "scale": 12.0,
+    "octaves": 4,
+    "lacunarity": 2.0,
+    "gain": 0.5,
+    "stretch": 4.0,
+    "angle": 35.0,
+    "softness": 0.3,
+    "blend": 0.0,
+    "seed": 103
+  },
+  "terrains": [
+    [
+      "Stone",
+      0.4
+    ],
+    [
+      "Snow",
+      0.45
+    ],
+    [
+      "Gravel",
+      0.15
+    ]
+  ]
+}

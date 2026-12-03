@@ -1,0 +1,35 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.volcanic-brushes",
+  "name": "Volcanic",
+  "version": "1.0.0",
+  "kind": "brush-pack",
+  "summary": "Six volcanic landforms: a stratovolcano, a caldera, a cinder cone, a shield volcano, a fissure chain and a maar.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "volcano",
+    "volcanic",
+    "lava",
+    "crater",
+    "brushes"
+  ],
+  "previews": [
+    "previews/1.png"
+  ],
+  "cover": {
+    "show": "brushes/stratovolcano.png",
+    "facts": [
+      "6 brushes",
+      "512 × 512, 16-bit"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}
