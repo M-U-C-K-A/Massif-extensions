@@ -5,6 +5,6 @@ Six small snowbound structures, as Sponge schematics (`.schem`) for Minecraft 1.
 - a trapper's cabin, a watchtower and an ice-fishing hut;
 - a frozen ruin, a cairn and a wayside shrine.
 
-**Use it:** install it with a map open, then press **Add 6 structures to the map** on its page: they come in a new object layer, to place with the object tools. The files also open in any tool that reads schematics.
+**Use it:** install it, then pick the **Structures** tool: the six are in its list, in the section **Winter Outpost**. Pick one and click on the map to place it, turned and with the land levelled under it, as the game's structures are. The files also open in any tool that reads schematics.
 
 Licence: CC0. Made by Massif.
