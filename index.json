@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-03T17:53:19Z",
+ "generated": "2026-12-03T21:31:25Z",
  "packages": [
   {
    "id": "massif.christmas-brushes",
@@ -376,6 +376,62 @@
    "latest": "1.0.0",
    "name": "Volcanic",
    "summary": "Six volcanic landforms: a stratovolcano, a caldera, a cinder cone, a shield volcano, a fissure chain and a maar.",
+   "official": true
+  },
+  {
+   "id": "massif.water-levels",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Water Levels",
+     "summary": "Exports the water of streams and smooth water to an eighth of a block, for Argent's Water Levels mod (Conquest Reforged, ArdaCraft).",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.water-levels-v1.0.0/massif.water-levels-1.0.0.zip",
+     "sha256": "321559942b0bc88b6290fa5df24f75658a6f3b27d4687c87576e2444b8a603e1",
+     "size": 2293,
+     "published": "2026-12-03T21:31:25Z",
+     "mods": [
+      {
+       "id": "waterlevels",
+       "name": "Water Levels",
+       "required": false
+      }
+     ],
+     "permissions": [
+      "export.hooks"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.water-levels/1.0.0/cover.luau",
+      "facts": [
+       "Export hook",
+       "Eighths of a block",
+       "Vanilla without the mod"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.water-levels/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "extension",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "MIT",
+   "tags": [
+    "water",
+    "export",
+    "conquest",
+    "ardacraft",
+    "mod"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Water Levels",
+   "summary": "Exports the water of streams and smooth water to an eighth of a block, for Argent's Water Levels mod (Conquest Reforged, ArdaCraft).",
    "official": true
   },
   {
