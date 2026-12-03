@@ -1,0 +1,30 @@
+{
+  "name": "Frozen path",
+  "pattern": {
+    "kind": "Veins",
+    "noise": "Simplex",
+    "scale": 40.0,
+    "octaves": 3,
+    "lacunarity": 2.0,
+    "gain": 0.5,
+    "stretch": 1.0,
+    "angle": 30.0,
+    "softness": 0.1,
+    "blend": 0.0,
+    "seed": 106
+  },
+  "terrains": [
+    [
+      "Gravel",
+      0.1
+    ],
+    [
+      "Ice",
+      0.05
+    ],
+    [
+      "Snow",
+      0.85
+    ]
+  ]
+}

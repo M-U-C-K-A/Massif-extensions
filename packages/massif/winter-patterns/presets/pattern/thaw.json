@@ -1,0 +1,34 @@
+{
+  "name": "Thaw",
+  "pattern": {
+    "kind": "Patches",
+    "noise": "Simplex",
+    "scale": 24.0,
+    "octaves": 4,
+    "lacunarity": 2.0,
+    "gain": 0.5,
+    "stretch": 1.0,
+    "angle": 30.0,
+    "softness": 0.4,
+    "blend": 0.0,
+    "seed": 104
+  },
+  "terrains": [
+    [
+      "Grass",
+      0.35
+    ],
+    [
+      "Snow",
+      0.4
+    ],
+    [
+      "Coarse Dirt",
+      0.15
+    ],
+    [
+      "Moss",
+      0.1
+    ]
+  ]
+}

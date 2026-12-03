@@ -1,0 +1,30 @@
+{
+  "name": "Snowfield",
+  "pattern": {
+    "kind": "Patches",
+    "noise": "Simplex",
+    "scale": 26.0,
+    "octaves": 5,
+    "lacunarity": 2.0,
+    "gain": 0.5,
+    "stretch": 1.0,
+    "angle": 30.0,
+    "softness": 0.5,
+    "blend": 0.0,
+    "seed": 101
+  },
+  "terrains": [
+    [
+      "Snow",
+      0.78
+    ],
+    [
+      "Powder Snow",
+      0.12
+    ],
+    [
+      "Stone",
+      0.1
+    ]
+  ]
+}

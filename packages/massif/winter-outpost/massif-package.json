@@ -1,0 +1,35 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.winter-outpost",
+  "name": "Winter Outpost",
+  "version": "1.0.0",
+  "kind": "structure",
+  "summary": "Six small snowbound structures: a trapper's cabin, a watchtower, an ice-fishing hut, a frozen ruin, a cairn and a wayside shrine.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "minecraft": ">=1.21.0",
+  "tags": [
+    "winter",
+    "structures",
+    "cabin",
+    "outpost"
+  ],
+  "previews": [
+    "previews/1.png"
+  ],
+  "cover": {
+    "show": "structures/trapper-cabin.schem",
+    "facts": [
+      "6 structures",
+      "Sponge schematics"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

@@ -38,7 +38,7 @@ FORMAT = 1
 KINDS = ["village-pack", "architecture-pack", "structure", "brush-pack", "tree-pack", "material-pack", "preset", "graph-template", "shader", "extension", "map"]
 CODE_KINDS = {"extension", "architecture-pack"}
 # The categories Massif can use now; the others come with later versions.
-SUPPORTED = {"structure", "brush-pack", "tree-pack", "material-pack", "graph-template", "map"}
+SUPPORTED = {"structure", "brush-pack", "tree-pack", "material-pack", "preset", "graph-template", "map"}
 # Those that come with Massif 1.5, whose villages define them.
 WITH_1_5 = {"village-pack", "architecture-pack"}
 PERMISSIONS = ["map.read", "map.write", "terrain.nodes", "world.tools", "export.hooks", "files.pick", "files.saves"]
@@ -53,6 +53,8 @@ MAX_BRUSHES = 200
 MAX_BRUSH_SIDE = 4096
 MAX_PREVIEW_SIDE = 2048
 MAX_PREVIEWS = 8
+MAX_COVER_FACTS = 3
+MAX_COVER_FACT = 24
 
 ID_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?\.[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
 SEMVER_RE = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$")
@@ -239,7 +241,7 @@ def check_manifest(rep: Report, m: dict) -> None:
         rep.error("must be a JSON object", f)
         return
     known = {"$schema", "format", "id", "name", "version", "kind", "summary", "description", "authors", "licence", "massif", "minecraft",
-             "tags", "icon", "previews", "homepage", "source", "dependencies", "mods", "entry", "permissions", "content"}
+             "tags", "icon", "previews", "cover", "homepage", "source", "dependencies", "mods", "entry", "permissions", "content"}
     for k in m:
         if k not in known:
             rep.error(f"unknown field \"{k}\"" + (" (write \"licence\")" if k == "license" else ""), f)
@@ -311,6 +313,16 @@ def check_manifest(rep: Report, m: dict) -> None:
         rep.error("\"content\" must be an object", f)
     if "icon" in m and not valid_path(m["icon"]):
         rep.error("\"icon\" must be a path inside the package", f)
+    if "cover" in m:
+        c = m["cover"]
+        if not isinstance(c, dict) or any(k not in ("show", "facts") for k in c):
+            rep.error("\"cover\" is an object of \"show\" and \"facts\"", f)
+        else:
+            facts = c.get("facts", [])
+            if not isinstance(facts, list) or len(facts) > MAX_COVER_FACTS or not all(isinstance(x, str) and 1 <= len(x) <= MAX_COVER_FACT for x in facts):
+                rep.error(f"\"cover\" has at most {MAX_COVER_FACTS} \"facts\" of 1 to {MAX_COVER_FACT} characters", f)
+            if "show" in c and (not isinstance(c["show"], str) or not c["show"].strip() or (m.get("kind") != "tree-pack" and not valid_path(c["show"]))):
+                rep.error("\"cover\"'s \"show\" is a path inside the package (a tree's name for trees)", f)
     prev = m.get("previews", [])
     if not isinstance(prev, list) or len(prev) > MAX_PREVIEWS or not all(valid_path(p) for p in prev):
         rep.error(f"\"previews\" are up to {MAX_PREVIEWS} paths inside the package", f)
@@ -389,6 +401,9 @@ def check_files(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
     for p in m.get("previews", []) if isinstance(m.get("previews"), list) else []:
         if valid_path(p):
             check_image(rep, pkg, p, MAX_PREVIEW_SIDE)
+    show = m.get("cover", {}).get("show") if isinstance(m.get("cover"), dict) else None
+    if isinstance(show, str) and m.get("kind") != "tree-pack" and valid_path(show) and not (pkg / show).is_file():
+        rep.error(f"\"cover\" shows {show}, which the package does not hold", MANIFEST)
     if "description" not in m and not (pkg / "README.md").is_file():
         rep.warn("no \"description\" and no README.md: the package's page will only show its summary")
 
@@ -567,6 +582,26 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
             g = load_json(rep, pkg / f, f)
             if g is not None and not (isinstance(g, dict) and isinstance(g.get("nodes"), dict) and "format" in g):
                 rep.error("is not a terrain graph saved by the Terrain Generator", f)
+    elif kind == "preset":
+        presets = [f for f in under("presets") if f.endswith(".json")]
+        if not presets:
+            rep.error("presets are JSON files under presets/<tool>/: presets/pattern/*.json for the Pattern tool's grounds")
+        for f in presets:
+            if not f.startswith("presets/pattern/"):
+                rep.error("Massif reads the Pattern tool's presets only, under presets/pattern/", f)
+                continue
+            p = load_json(rep, pkg / f, f)
+            ok = (
+                isinstance(p, dict)
+                and isinstance(p.get("name"), str)
+                and 0 < len(p["name"].strip()) and len(p["name"]) <= 64
+                and isinstance(p.get("pattern"), dict)
+                and isinstance(p.get("terrains"), list)
+                and len(p["terrains"]) > 0
+                and all(isinstance(t, list) and len(t) == 2 and isinstance(t[0], str) and isinstance(t[1], (int, float)) for t in p["terrains"])
+            )
+            if p is not None and not ok:
+                rep.error("is not a ground of the Pattern tool: a name, a pattern and its terrains with their weights", f)
     if kind not in SUPPORTED and kind in KINDS:
         when = "Massif 1.5" if kind in WITH_1_5 else "a later version of Massif"
         rep.error(f"{kind} packages come with {when}: they cannot be published yet")
@@ -776,6 +811,20 @@ def build_index(site: Path, dist: Path, releases_url: str, pages_url: str, local
             v["icon"] = pics["icon"]
         if len(pics) > ("icon" in pics):
             v["previews"] = [pics[k] for k in sorted(pics) if k != "icon"]
+        cover = m.get("cover")
+        if isinstance(cover, dict):
+            c = {}
+            show = cover.get("show")
+            if show and m["kind"] == "tree-pack":
+                c["show"] = show
+            elif show:
+                dst = f"cover{Path(show).suffix.lower()}"
+                shutil.copyfile(pkg / show, assets / dst)
+                c["art"] = f"{pages_url}/packages/{pid}/{version}/{dst}".lstrip("/")
+            if cover.get("facts"):
+                c["facts"] = cover["facts"]
+            if c:
+                v["cover"] = c
         if readme is not None:
             v["description"] = readme
         elif readme_url:

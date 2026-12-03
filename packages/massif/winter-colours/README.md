@@ -1,19 +1,25 @@
 # Winter Colours
 
 Three composite nodes for the Terrain Generator, in the Node Library's
-Composites once installed:
+Composites once installed. Each colours a relief and gives the blocks Apply
+lays to match:
 
-- **Snowfield**: green only at the very bottom, snow from a third of the
-  height up, pale rock.
-- **Frozen Coast**: a grey shore, grey grass, snow above, dark slate cliffs and
-  icy peaks.
-- **Taiga Night**: dark podzol and spruce green low down, coarse earth, then
-  snow; dark tuff for the rock.
+- **Snowfield**: snow from a third of the height up over grey scree, green
+  only at the very bottom, pale rock. Lays snow, gravel and grass, diorite
+  and calcite on the faces.
+- **Frozen Coast**: grey-green shores and moors, bare earth, stone, then snow
+  from halfway up. Lays grass, coarse dirt, stone and snow.
+- **Taiga Night**: dark spruce green low down, brown earth, grey stone, then
+  snow on the tops. Lays grass, coarse dirt, stone and snow.
 
-Each is a SatMap node set to Custom with its own colour ramps: connect your
-relief to Height (and an Erosion node's Flow, Wear and Deposition for colours
-that follow its gullies), and its Colour to the Map Output's Albedo. Open it to
-see or change its ramps. Its settings: Shift, Rock from, Variation, Seed.
+Connect your relief to **Height** (and an Erosion node's Flow, Wear and
+Deposition for colours that follow its gullies). Connect its **Colour** to
+the Map Output's Albedo, and its **Terrain** to the Map Output's Terrain: Apply
+then lays exactly these blocks. Its settings: **Shift** moves the colours and
+the blocks together (negative: snow lower), Rock from, Variation, Seed. Open
+it to see or change its colour ramps.
 
 Picking one from the library copies it into your graph, so the graph keeps
 working on a computer where the package is not installed.
+
+Free to use for anything (CC0).

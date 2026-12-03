@@ -3,14 +3,34 @@
   "format": 1,
   "id": "massif.winter-brushes",
   "name": "Winter Brushes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "brush-pack",
   "summary": "Snow, ice, frost and conifers: a snowflake, a fir, a snow drift, frost crystals, cracked ice and a wind-carved cornice.",
-  "authors": [{ "name": "Massif", "github": "M-U-C-K-A" }],
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
   "licence": "CC0-1.0",
   "massif": ">=1.4.0",
-  "tags": ["winter", "snow", "ice", "frost", "conifers"],
+  "tags": [
+    "winter",
+    "snow",
+    "ice",
+    "frost",
+    "conifers"
+  ],
   "icon": "icon.png",
-  "previews": ["previews/1.png"],
+  "previews": [
+    "previews/1.png"
+  ],
+  "cover": {
+    "show": "brushes/snowflake.png",
+    "facts": [
+      "6 brushes",
+      "Sculpt + paint"
+    ]
+  },
   "source": "https://github.com/M-U-C-K-A/Massif-extensions"
 }

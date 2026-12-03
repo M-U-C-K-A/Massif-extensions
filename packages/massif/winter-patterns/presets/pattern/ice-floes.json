@@ -1,0 +1,30 @@
+{
+  "name": "Ice floes",
+  "pattern": {
+    "kind": "Cells",
+    "noise": "Simplex",
+    "scale": 18.0,
+    "octaves": 4,
+    "lacunarity": 2.0,
+    "gain": 0.5,
+    "stretch": 1.0,
+    "angle": 30.0,
+    "softness": 0.05,
+    "blend": 0.0,
+    "seed": 105
+  },
+  "terrains": [
+    [
+      "Ice",
+      0.5
+    ],
+    [
+      "Snow",
+      0.35
+    ],
+    [
+      "Blue Ice",
+      0.15
+    ]
+  ]
+}

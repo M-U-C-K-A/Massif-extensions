@@ -1,0 +1,42 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.showcase-a-z",
+  "name": "Showcase A–Z",
+  "version": "1.0.0",
+  "kind": "map",
+  "summary": "A finished map of 2048 × 12288 blocks: a sand sea, canyons, a coast with islands, green hills, the Alps, tundra and a volcano.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "minecraft": ">=1.21.0",
+  "tags": [
+    "showcase",
+    "journey",
+    "desert",
+    "canyon",
+    "islands",
+    "alps",
+    "volcano"
+  ],
+  "previews": [
+    "previews/1.jpg",
+    "previews/2.jpg",
+    "previews/3.jpg",
+    "previews/4.jpg",
+    "previews/5.jpg",
+    "previews/6.jpg"
+  ],
+  "cover": {
+    "facts": [
+      "2048 × 2048",
+      "Six landscapes"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}
