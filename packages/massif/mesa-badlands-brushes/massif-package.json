@@ -1,0 +1,35 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.mesa-badlands-brushes",
+  "name": "Mesa & Badlands",
+  "version": "1.0.0",
+  "kind": "brush-pack",
+  "summary": "Six brushes of the arid West: buttes, a stepped mesa, a canyon-cut plateau, hoodoos and a layered escarpment.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "mesa",
+    "badlands",
+    "canyon",
+    "desert",
+    "brushes"
+  ],
+  "previews": [
+    "previews/1.png"
+  ],
+  "cover": {
+    "show": "brushes/mesa-terraces.png",
+    "facts": [
+      "6 brushes",
+      "512 × 512, 16-bit"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

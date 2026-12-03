@@ -5,9 +5,9 @@ Standard library only (jsonschema is used too when installed). It mirrors
 what `massif-cli check-package` does in Massif, so that a creator gets the
 same verdict here, in the pull request's check and in the app.
 
-    python3 tools/massif_pkg.py check packages/massif/winter-brushes
+    python3 tools/massif_pkg.py check packages/massif/mountains-brushes
     python3 tools/massif_pkg.py check --changed origin/main      (the packages a branch changes)
-    python3 tools/massif_pkg.py pack packages/massif/winter-brushes --out dist
+    python3 tools/massif_pkg.py pack packages/massif/mountains-brushes --out dist
     python3 tools/massif_pkg.py index --site site --dist dist     (used by the publish workflow)
 
 Exit status 1 when a check fails.
@@ -251,7 +251,7 @@ def check_manifest(rep: Report, m: dict) -> None:
     if "format" in m and m["format"] != FORMAT:
         rep.error(f"\"format\" must be {FORMAT}", f)
     if "id" in m and not (isinstance(m["id"], str) and ID_RE.match(m["id"])):
-        rep.error("\"id\" must be namespace.name, lowercase letters, digits and hyphens (massif.winter-brushes)", f)
+        rep.error("\"id\" must be namespace.name, lowercase letters, digits and hyphens (massif.mountains-brushes)", f)
     for k, n in [("name", 64), ("summary", 140), ("description", 8000)]:
         if k in m and not (isinstance(m[k], str) and m[k].strip() and len(m[k]) <= n):
             rep.error(f"\"{k}\" must be text of 1 to {n} characters", f)
