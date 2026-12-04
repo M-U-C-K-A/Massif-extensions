@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-04T20:43:55Z",
+ "generated": "2026-12-04T21:15:38Z",
  "packages": [
   {
    "id": "massif.caldera",
@@ -229,6 +229,58 @@
    "official": true
   },
   {
+   "id": "massif.coastal-cliffs",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Coastal Cliffs",
+     "summary": "Sea Cliffs, a node of its own: sheer walls, a beach at their foot and sea stacks, with a Steepness setting and three wall palettes.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.coastal-cliffs-v1.0.0/massif.coastal-cliffs-1.0.0.zip",
+     "sha256": "ba420d2021178cc23b42cdedbaa9ca3fad7252f885ab6b2d41368c2cb8f81c44",
+     "size": 946933,
+     "published": "2026-12-04T21:15:38Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.0/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.0/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.0/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.0/previews-3.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "Sea Cliffs node",
+       "3 palettes"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "graph-template",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "cliffs",
+    "coast",
+    "sea",
+    "stacks",
+    "chalk",
+    "satmap",
+    "node"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Coastal Cliffs",
+   "summary": "Sea Cliffs, a node of its own: sheer walls, a beach at their foot and sea stacks, with a Steepness setting and three wall palettes.",
+   "official": true
+  },
+  {
    "id": "massif.fjords",
    "versions": [
     {
@@ -449,6 +501,59 @@
    "latest": "1.0.0",
    "name": "Northern Woods",
    "summary": "Five layers of cold-climate trees grown with Massif's tree tools: tall and snow-bent spruces, winter birches, frozen snags and old firs.",
+   "official": true
+  },
+  {
+   "id": "massif.river-deltas",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "River Deltas",
+     "summary": "River Delta, a node of its own: channels fanning out into the sea, braided islands and small lakes, with five satellite-colour palettes.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.river-deltas-v1.0.0/massif.river-deltas-1.0.0.zip",
+     "sha256": "1e5fb8808fed3988bf1239919cb562aaa8afcacdbea743f635a01f6e3ddeed05",
+     "size": 1330185,
+     "published": "2026-12-04T21:15:38Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.0/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.0/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.0/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.0/previews-3.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "River Delta node",
+       "5 palettes"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "graph-template",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "delta",
+    "river",
+    "water",
+    "lakes",
+    "coast",
+    "satmap",
+    "node",
+    "satellite"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "River Deltas",
+   "summary": "River Delta, a node of its own: channels fanning out into the sea, braided islands and small lakes, with five satellite-colour palettes.",
    "official": true
   },
   {
