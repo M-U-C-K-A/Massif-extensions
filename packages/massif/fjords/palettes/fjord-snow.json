@@ -1,0 +1,39 @@
+{
+  "label": "Fjord Snow",
+  "help": "Snow down to the shoulders of the mountains, dark rock showing through, green only at the water's edge.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#4d6440"
+    },
+    {
+      "at": 0.18,
+      "color": "#7d8a80"
+    },
+    {
+      "at": 0.32,
+      "color": "#d7dfe6"
+    },
+    {
+      "at": 0.6,
+      "color": "#f1f5f8"
+    },
+    {
+      "at": 1.0,
+      "color": "#ffffff"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#2f353b"
+    },
+    {
+      "at": 1.0,
+      "color": "#5f666d"
+    }
+  ],
+  "sediment": "#b9c3c9",
+  "gully": "#232a30",
+  "blocks": "colours"
+}

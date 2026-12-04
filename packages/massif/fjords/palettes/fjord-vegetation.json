@@ -1,0 +1,43 @@
+{
+  "label": "Fjord Green",
+  "help": "Deep forest green on the slopes, meadows higher, grey rock and snow on the summits, as Norway's fjords in summer.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#2c4f24"
+    },
+    {
+      "at": 0.35,
+      "color": "#3d6b2c"
+    },
+    {
+      "at": 0.6,
+      "color": "#6f8f45"
+    },
+    {
+      "at": 0.78,
+      "color": "#8a8c80"
+    },
+    {
+      "at": 0.9,
+      "color": "#dfe6ea"
+    },
+    {
+      "at": 1.0,
+      "color": "#ffffff"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#3e4540"
+    },
+    {
+      "at": 1.0,
+      "color": "#7d827c"
+    }
+  ],
+  "sediment": "#7a8a52",
+  "gully": "#1d2e1a",
+  "blocks": "colours"
+}
