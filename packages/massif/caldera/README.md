@@ -6,24 +6,19 @@ dark navy and petrol blue with rust on the slopes that face the sun.
 
 Once installed:
 
-- **The whole graph** is in the Terrain Generator's Library, under *From the
-  Workshop*: **Caldera**. It is made for a terrain of 4096 blocks; Apply
-  lays it on the map with its lake.
-- **Two composite nodes** are in the Node Library's Composites:
-  - **Caldera** (Shapes): the relief, with its **Water** (the lake), and its
-    Flow, Wear, Deposition, Scree and Rock masks. Settings: **Size**,
-    **Depth** (of the floor below the rim), **Lake level** (the water's
-    height in blocks; its bed shelves down from the walls), **Erosion** (how
-    deep the valleys between the ridges), **Gullies**, **Seed**.
-  - **Volcanic Night** (Color): navy and petrol-blue rock, rust orange on
-    steep slopes facing **Sun from**, teal in the wet hollows, the lowest
-    ground (the lake's bed) turquoise shading to deep teal. Its **Terrain**
-    lays basalt, smooth basalt, blackstone, tuff, gravel and coarse dirt.
-    Connect a relief to Height (and an Erosion node's masks), its Colour to
-    the Map Output's Albedo and its Terrain to the Map Output's Terrain.
+- **Caldera** is a preset of the **Volcano** node: open the Volcano's
+  **Kind** list and pick it under *From the Workshop*. It sets a Collapsed
+  caldera with **Size** 0.35 (0.25–0.45 suits a 4096-block terrain),
+  **Crater depth**, **Erosion** (deeper gullies, sharper ridges) and
+  **Lake** (the water over the crater's floor). Connect the Volcano's
+  **Water** to the Map Output's Water for the lake.
+- **Volcanic Night** is a SatMap palette: pick it in SatMap's **Palette**
+  list under *From the Workshop*. Dark navy and petrol-blue rock, the lowest
+  ground turquoise; it lays basalt, blackstone, tuff and gravel.
+- **The whole graph** (the Volcano with the preset, coloured Volcanic Night)
+  is in the Terrain Generator's Library, under *From the Workshop*.
 
-Picking a composite copies it into your graph, so the graph keeps working on
-a computer where the package is not installed.
+Needs a Massif built from 4 December 2026 or later (Volcano presets).
 
 ## The Render look
 

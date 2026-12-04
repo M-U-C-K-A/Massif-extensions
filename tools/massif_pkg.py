@@ -575,8 +575,20 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
         graphs = [f for f in under("graphs") if f.endswith(".terrain.json")]
         composites = [f for f in under("composites") if f.endswith(".json")]
         palettes = [f for f in under("palettes") if f.endswith(".json")]
-        if not graphs and not composites and not palettes:
-            rep.error("node graphs are graphs under graphs/ (*.terrain.json), composites under composites/ (*.json) or SatMap palettes under palettes/ (*.json)")
+        presets = [f for f in under("presets") if f.endswith(".json")]
+        if not graphs and not composites and not palettes and not presets:
+            rep.error("node graphs are graphs under graphs/ (*.terrain.json), composites under composites/ (*.json), SatMap palettes under palettes/ (*.json) or node presets under presets/ (*.json)")
+        for f in presets:
+            p = load_json(rep, pkg / f, f)
+            ok = (
+                isinstance(p, dict)
+                and isinstance(p.get("node"), str) and re.match(r"^[a-z]+\.[a-z_]+$", p["node"])
+                and isinstance(p.get("label"), str) and 0 < len(p["label"].strip()) <= 40
+                and isinstance(p.get("help", ""), str) and len(p.get("help", "")) <= 300
+                and isinstance(p.get("params"), dict) and 0 < len(p["params"]) <= 64
+            )
+            if p is not None and not ok:
+                rep.error("is not a node preset: the node's type (e.g. mountain.volcano), a label (40 characters at most), help, and the params it sets", f)
         hexc = re.compile(r"^#[0-9a-fA-F]{6}$")
         def gradient(g):
             return isinstance(g, list) and 2 <= len(g) <= 32 and all(isinstance(s, dict) and isinstance(s.get("at"), (int, float)) and 0 <= s["at"] <= 1 and isinstance(s.get("color"), str) and hexc.match(s["color"]) for s in g)

@@ -3,9 +3,9 @@
   "format": 1,
   "id": "massif.caldera",
   "name": "Caldera",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "graph-template",
-  "summary": "A collapsed volcano with a turquoise crater lake amid dense eroded ridges, coloured Volcanic Night.",
+  "summary": "Caldera, a preset of the Volcano node: a collapsed volcano with a crater lake and gullied ridges, and the Volcanic Night palette.",
   "authors": [
     {
       "name": "Massif",
@@ -21,7 +21,7 @@
     "erosion",
     "colours",
     "satmap",
-    "composites"
+    "preset"
   ],
   "previews": [
     "previews/1.jpg",
@@ -30,8 +30,8 @@
   ],
   "cover": {
     "facts": [
-      "Whole graph",
-      "2 composites"
+      "Volcano preset",
+      "SatMap palette"
     ]
   },
   "source": "https://github.com/M-U-C-K-A/Massif-extensions"
