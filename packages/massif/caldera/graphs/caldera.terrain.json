@@ -1,0 +1,698 @@
+{
+  "format": "massif.terrain-graph",
+  "version": 3,
+  "terrain": {
+    "seed": 0,
+    "size": 4096
+  },
+  "nodes": {
+    "caldera": {
+      "type": "project:caldera"
+    },
+    "colours": {
+      "type": "project:volcanic-night",
+      "inputs": {
+        "height": "caldera.height",
+        "flow": "caldera.flow",
+        "wear": "caldera.wear",
+        "deposition": "caldera.deposition",
+        "scree": "caldera.scree",
+        "cliffs": "caldera.rock"
+      }
+    },
+    "out": {
+      "type": "output.map",
+      "inputs": {
+        "height": "caldera.height",
+        "water": "caldera.water",
+        "albedo": "colours.color",
+        "terrain": "colours.terrain"
+      }
+    }
+  },
+  "ui": {
+    "caldera": {
+      "pos": [
+        0.0,
+        0.0
+      ]
+    },
+    "colours": {
+      "pos": [
+        300.0,
+        0.0
+      ]
+    },
+    "out": {
+      "pos": [
+        600.0,
+        0.0
+      ]
+    }
+  },
+  "frames": {},
+  "components": {
+    "project:caldera": {
+      "label": "Caldera",
+      "category": "Shapes",
+      "summary": "A volcano whose top fell in: a wide caldera ringed by steep walls, its floor holding a lake whose shore follows the walls, amid dense ridges cut by fine gullies all around.",
+      "outputs": [
+        {
+          "name": "height",
+          "label": "Height",
+          "from": "lakebed.height"
+        },
+        {
+          "name": "water",
+          "label": "Water",
+          "from": "water.height"
+        },
+        {
+          "name": "lake",
+          "label": "Lake",
+          "from": "lake_s.out"
+        },
+        {
+          "name": "flow",
+          "label": "Flow",
+          "from": "micro.flow"
+        },
+        {
+          "name": "wear",
+          "label": "Wear",
+          "from": "micro.wear"
+        },
+        {
+          "name": "deposition",
+          "label": "Deposition",
+          "from": "erode.deposition"
+        },
+        {
+          "name": "scree",
+          "label": "Scree",
+          "from": "slide.scree"
+        },
+        {
+          "name": "rock",
+          "label": "Rock",
+          "from": "slide.rock"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "help": "Another seed gives another caldera of the same kind.",
+          "targets": [
+            "cone.seed",
+            "ridges.seed",
+            "carve.seed",
+            "erode.seed",
+            "micro.seed",
+            "slide.seed"
+          ]
+        },
+        {
+          "name": "size",
+          "label": "Size",
+          "help": "How large the volcano and its caldera are drawn: 1 fills most of a 4096-block terrain.",
+          "targets": [
+            "cone_s.scale",
+            "hole_s.scale",
+            "lake_s.scale",
+            "bed_s.scale"
+          ],
+          "default": 1,
+          "min": 0.25,
+          "max": 3,
+          "category": "Shape"
+        },
+        {
+          "name": "depth",
+          "label": "Depth",
+          "help": "How far below the rim the caldera's floor lies, in blocks.",
+          "targets": [
+            "cone.crater_depth"
+          ],
+          "default": 200,
+          "min": 20,
+          "max": 600,
+          "soft": [
+            60,
+            320
+          ],
+          "unit": "blocks",
+          "category": "Shape"
+        },
+        {
+          "name": "lake_level",
+          "label": "Lake level",
+          "help": "The height of the crater lake's surface, in blocks: its bed lies flat a dozen blocks under it, shelving toward the walls.",
+          "targets": [
+            "lake_level.value"
+          ],
+          "default": 96,
+          "min": -64,
+          "max": 600,
+          "soft": [
+            64,
+            320
+          ],
+          "unit": "blocks",
+          "category": "Shape"
+        },
+        {
+          "name": "erosion",
+          "label": "Erosion",
+          "help": "How long rivers have cut the valleys between the ridges: longer, deeper valleys and sharper ridges.",
+          "targets": [
+            "carve.duration"
+          ],
+          "default": 2.5,
+          "min": 0,
+          "max": 10,
+          "soft": [
+            0,
+            5
+          ],
+          "category": "Erosion"
+        },
+        {
+          "name": "gullies",
+          "label": "Gullies",
+          "help": "How deep the fine gullies cut every slope.",
+          "targets": [
+            "micro.strength"
+          ],
+          "default": 1.8,
+          "min": 0,
+          "max": 10,
+          "soft": [
+            0,
+            4
+          ],
+          "category": "Erosion"
+        }
+      ],
+      "nodes": {
+        "ground": {
+          "type": "pattern.constant",
+          "params": {
+            "value": 64
+          }
+        },
+        "cone": {
+          "type": "mountain.volcano",
+          "params": {
+            "volcanoes": [
+              {
+                "x": 0.5,
+                "z": 0.5,
+                "height": 320,
+                "radius": 1350
+              }
+            ],
+            "kind": "caldera",
+            "base": 0,
+            "crater": 0.5,
+            "crater_depth": 200,
+            "gullies": 1.0,
+            "gully_count": 72,
+            "cones": 1,
+            "roughness": 0.7,
+            "seed": 11
+          }
+        },
+        "cone_s": {
+          "type": "adjust.transform@2",
+          "params": {
+            "scale": 1
+          },
+          "inputs": {
+            "in": "cone.height"
+          }
+        },
+        "ridges": {
+          "type": "noise.fbm",
+          "params": {
+            "style": "ridged",
+            "scale": 650,
+            "height": 170,
+            "base": 0,
+            "octaves": 8,
+            "roughness": 0.55,
+            "seed": 3
+          }
+        },
+        "hole": {
+          "type": "pattern.shape",
+          "params": {
+            "shape": "circle",
+            "center": [
+              {
+                "x": 0.5,
+                "z": 0.5
+              }
+            ],
+            "radius": 700,
+            "softness": 260
+          }
+        },
+        "hole_s": {
+          "type": "adjust.transform@2",
+          "params": {
+            "scale": 1
+          },
+          "inputs": {
+            "in": "hole.mask"
+          }
+        },
+        "keep": {
+          "type": "mask.invert",
+          "inputs": {
+            "mask": "hole_s.out"
+          }
+        },
+        "land": {
+          "type": "combine.blend@2",
+          "params": {
+            "mode": "add"
+          },
+          "inputs": {
+            "in.a": "ground",
+            "in.b": "cone_s.out",
+            "in.c": "ridges",
+            "mask.c": "keep"
+          }
+        },
+        "carve": {
+          "type": "erosion.stream@3",
+          "inputs": {
+            "height": "land"
+          },
+          "params": {
+            "duration": 2.5,
+            "scale": 48,
+            "downcutting": 0.85,
+            "removal": 0.45,
+            "seed": 5
+          }
+        },
+        "erode": {
+          "type": "erosion.stream@3",
+          "inputs": {
+            "height": "carve.height"
+          },
+          "params": {
+            "duration": 1.5,
+            "scale": 10,
+            "downcutting": 0.6,
+            "removal": 0.35,
+            "seed": 6
+          }
+        },
+        "micro": {
+          "type": "erosion.micro@2",
+          "inputs": {
+            "height": "erode.height"
+          },
+          "params": {
+            "strength": 1.8,
+            "scale": 8,
+            "debris": 0.4,
+            "steps": 16,
+            "seed": 7
+          }
+        },
+        "slide": {
+          "type": "erosion.rockslide@2",
+          "inputs": {
+            "height": "micro.height"
+          },
+          "params": {
+            "amount": 8,
+            "chutes": 0.8,
+            "seed": 8
+          }
+        },
+        "lake_level": {
+          "type": "pattern.constant",
+          "params": {
+            "value": 96
+          }
+        },
+        "twelve": {
+          "type": "pattern.constant",
+          "params": {
+            "value": 12
+          }
+        },
+        "bed_level": {
+          "type": "combine.blend@2",
+          "params": {
+            "mode": "subtract"
+          },
+          "inputs": {
+            "in.a": "lake_level",
+            "in.b": "twelve"
+          }
+        },
+        "bed": {
+          "type": "pattern.shape",
+          "params": {
+            "shape": "circle",
+            "center": [
+              {
+                "x": 0.5,
+                "z": 0.5
+              }
+            ],
+            "radius": 600,
+            "softness": 300
+          }
+        },
+        "bed_s": {
+          "type": "adjust.transform@2",
+          "params": {
+            "scale": 1
+          },
+          "inputs": {
+            "in": "bed.mask"
+          }
+        },
+        "lakebed": {
+          "type": "combine.blend@2",
+          "params": {
+            "mode": "min"
+          },
+          "inputs": {
+            "in.a": "slide.height",
+            "in.b": "bed_level",
+            "mask.b": "bed_s.out"
+          }
+        },
+        "lake": {
+          "type": "pattern.shape",
+          "params": {
+            "shape": "circle",
+            "center": [
+              {
+                "x": 0.5,
+                "z": 0.5
+              }
+            ],
+            "radius": 820,
+            "softness": 8
+          }
+        },
+        "lake_s": {
+          "type": "adjust.transform@2",
+          "params": {
+            "scale": 1
+          },
+          "inputs": {
+            "in": "lake.mask"
+          }
+        },
+        "dry": {
+          "type": "pattern.constant",
+          "params": {
+            "value": -64
+          }
+        },
+        "water": {
+          "type": "combine.blend@2",
+          "params": {
+            "mode": "replace"
+          },
+          "inputs": {
+            "in.a": "dry",
+            "in.b": "lake_level",
+            "mask.b": "lake_s.out"
+          }
+        }
+      }
+    },
+    "project:volcanic-night": {
+      "label": "Volcanic Night",
+      "category": "Color",
+      "summary": "Dark navy and petrol-blue rock, rust orange on the slopes facing the sun, teal in the wet hollows, the lowest ground (a lake's bed) turquoise shading to deep teal; lays basalt, blackstone, tuff and gravel.",
+      "inputs": [
+        {
+          "name": "height",
+          "label": "Height",
+          "type": "height",
+          "help": "The relief to colour."
+        },
+        {
+          "name": "flow",
+          "label": "Flow",
+          "type": "mask",
+          "help": "Where water runs (an Erosion node's Flow): darkened toward the gully colour, teal in the wettest hollows.",
+          "optional": true
+        },
+        {
+          "name": "wear",
+          "label": "Wear",
+          "type": "mask",
+          "help": "Where the ground was worn away: rock shows.",
+          "optional": true
+        },
+        {
+          "name": "deposition",
+          "label": "Deposition",
+          "type": "mask",
+          "help": "Where sediment settled: the sediment colour.",
+          "optional": true
+        },
+        {
+          "name": "scree",
+          "label": "Scree",
+          "type": "mask",
+          "help": "Where scree lies (a Rock slide's Scree).",
+          "optional": true
+        },
+        {
+          "name": "cliffs",
+          "label": "Cliffs",
+          "type": "mask",
+          "help": "Bare faces (a Rock slide's Rock).",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "color",
+          "label": "Colour",
+          "from": "wet.color"
+        },
+        {
+          "name": "rock",
+          "label": "Rock",
+          "from": "satmap.rock"
+        },
+        {
+          "name": "terrain",
+          "label": "Terrain",
+          "from": "blocks.terrain"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "sun",
+          "label": "Sun from",
+          "help": "Where the rusty slopes face, in degrees (0 east, 90 south, 180 west, 270 north): put the Render's sun there.",
+          "targets": [
+            "sunward.direction"
+          ],
+          "default": 200,
+          "min": -360,
+          "max": 360,
+          "unit": "degrees"
+        },
+        {
+          "name": "rust",
+          "label": "Rust",
+          "help": "How much of the sunward slopes turn rust orange.",
+          "targets": [
+            "mix.strength"
+          ],
+          "default": 0.85,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "name": "shift",
+          "label": "Shift",
+          "help": "Moves the colours and the blocks up (negative) or down the slopes.",
+          "targets": [
+            "satmap.shift",
+            "blocks.shift"
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Seed",
+          "help": "Another seed gives another variation of the same colours.",
+          "targets": [
+            "satmap.seed",
+            "blocks.seed"
+          ]
+        }
+      ],
+      "nodes": {
+        "satmap": {
+          "type": "color.satmap",
+          "inputs": {
+            "height": "in.height",
+            "flow": "in.flow",
+            "wear": "in.wear",
+            "deposition": "in.deposition",
+            "scree": "in.scree",
+            "cliffs": "in.cliffs"
+          },
+          "params": {
+            "palette": "custom",
+            "ground": [
+              {
+                "at": 0.0,
+                "color": "#145a60"
+              },
+              {
+                "at": 0.1,
+                "color": "#2fa59c"
+              },
+              {
+                "at": 0.15,
+                "color": "#3cbfb0"
+              },
+              {
+                "at": 0.19,
+                "color": "#132036"
+              },
+              {
+                "at": 0.45,
+                "color": "#18304a"
+              },
+              {
+                "at": 0.75,
+                "color": "#22445c"
+              },
+              {
+                "at": 1.0,
+                "color": "#2f566a"
+              }
+            ],
+            "rock": [
+              {
+                "at": 0.0,
+                "color": "#0f1828"
+              },
+              {
+                "at": 0.45,
+                "color": "#16263c"
+              },
+              {
+                "at": 0.8,
+                "color": "#203a52"
+              },
+              {
+                "at": 1.0,
+                "color": "#2c4c62"
+              }
+            ],
+            "sediment": "#2f4a52",
+            "gully": "#0a1018",
+            "rock_from": 30,
+            "rock_to": 46,
+            "cavity": 0.7,
+            "detail": 0.9,
+            "tones": 0.6,
+            "variation": 0.45
+          }
+        },
+        "blocks": {
+          "type": "color.satmap",
+          "inputs": {
+            "height": "in.height",
+            "flow": "in.flow",
+            "wear": "in.wear",
+            "deposition": "in.deposition",
+            "scree": "in.scree",
+            "cliffs": "in.cliffs"
+          },
+          "params": {
+            "palette": "volcanic"
+          }
+        },
+        "sunward": {
+          "type": "mask.facing",
+          "inputs": {
+            "height": "in.height"
+          },
+          "params": {
+            "direction": 200,
+            "spread": 60,
+            "min_slope": 20
+          }
+        },
+        "steep": {
+          "type": "mask.slope",
+          "inputs": {
+            "height": "in.height"
+          },
+          "params": {
+            "from": 26,
+            "to": 44
+          }
+        },
+        "rustmask": {
+          "type": "combine.blend@2",
+          "params": {
+            "mode": "multiply"
+          },
+          "inputs": {
+            "in.a": "sunward",
+            "in.b": "steep"
+          }
+        },
+        "rust": {
+          "type": "color.solid",
+          "params": {
+            "color": "#a24f26"
+          }
+        },
+        "mix": {
+          "type": "color.mix@2",
+          "params": {
+            "mode": "mix",
+            "strength": 0.85
+          },
+          "inputs": {
+            "in.a": "satmap.color",
+            "in.b": "rust",
+            "mask.b": "rustmask"
+          }
+        },
+        "teal": {
+          "type": "color.solid",
+          "params": {
+            "color": "#1e6f73"
+          }
+        },
+        "wet": {
+          "type": "color.mix@2",
+          "params": {
+            "mode": "mix",
+            "strength": 0.7
+          },
+          "inputs": {
+            "in.a": "mix",
+            "in.b": "teal",
+            "mask.b": "in.flow"
+          }
+        }
+      }
+    }
+  }
+}
