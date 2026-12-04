@@ -3,7 +3,7 @@
   "format": 1,
   "id": "massif.fjords",
   "name": "Fjords",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "graph-template",
   "summary": "Fjord, a node of its own: deep U-shaped troughs flooded by the sea between steep mountains, and three SatMap palettes.",
   "authors": [
@@ -33,7 +33,7 @@
   "cover": {
     "facts": [
       "Fjord node",
-      "3 climates"
+      "3 palettes"
     ]
   },
   "source": "https://github.com/M-U-C-K-A/Massif-extensions"
