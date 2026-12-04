@@ -115,16 +115,20 @@
         {
           "name": "size",
           "label": "Size",
-          "help": "How large the volcano and its caldera are drawn: 1 fills most of a 4096-block terrain.",
+          "help": "How large the volcano and its caldera are drawn: 0.35 fits a 4096-block terrain with room around it, 1 fills it.",
           "targets": [
             "cone_s.scale",
             "hole_s.scale",
             "lake_s.scale",
             "bed_s.scale"
           ],
-          "default": 1,
-          "min": 0.25,
-          "max": 3,
+          "default": 0.35,
+          "min": 0.1,
+          "max": 1,
+          "soft": [
+            0.25,
+            0.45
+          ],
           "category": "Shape"
         },
         {
@@ -132,31 +136,32 @@
           "label": "Depth",
           "help": "How far below the rim the caldera's floor lies, in blocks.",
           "targets": [
-            "cone.crater_depth"
+            "cone.crater_depth",
+            "depth_c.value"
           ],
-          "default": 200,
+          "default": 300,
           "min": 20,
-          "max": 600,
+          "max": 380,
           "soft": [
             60,
-            320
+            340
           ],
           "unit": "blocks",
           "category": "Shape"
         },
         {
-          "name": "lake_level",
+          "name": "lake",
           "label": "Lake level",
-          "help": "The height of the crater lake's surface, in blocks: its bed lies flat a dozen blocks under it, shelving toward the walls.",
+          "help": "How high the crater lake stands over the caldera's flat floor, in blocks; 0 leaves the floor dry.",
           "targets": [
-            "lake_level.value"
+            "lake_d.value"
           ],
-          "default": 96,
-          "min": -64,
-          "max": 600,
+          "default": 12,
+          "min": 0,
+          "max": 300,
           "soft": [
-            64,
-            320
+            0,
+            80
           ],
           "unit": "blocks",
           "category": "Shape"
@@ -166,7 +171,8 @@
           "label": "Erosion",
           "help": "How long rivers have cut the valleys between the ridges: longer, deeper valleys and sharper ridges.",
           "targets": [
-            "carve.duration"
+            "carve.duration",
+            "erode.duration"
           ],
           "default": 2.5,
           "min": 0,
@@ -304,7 +310,7 @@
             "height": "carve.height"
           },
           "params": {
-            "duration": 1.5,
+            "duration": 2.5,
             "scale": 10,
             "downcutting": 0.6,
             "removal": 0.35,
@@ -335,16 +341,16 @@
             "seed": 8
           }
         },
-        "lake_level": {
+        "rim": {
           "type": "pattern.constant",
           "params": {
-            "value": 96
+            "value": 384
           }
         },
-        "twelve": {
+        "depth_c": {
           "type": "pattern.constant",
           "params": {
-            "value": 12
+            "value": 300
           }
         },
         "bed_level": {
@@ -353,8 +359,24 @@
             "mode": "subtract"
           },
           "inputs": {
-            "in.a": "lake_level",
-            "in.b": "twelve"
+            "in.a": "rim",
+            "in.b": "depth_c"
+          }
+        },
+        "lake_d": {
+          "type": "pattern.constant",
+          "params": {
+            "value": 12
+          }
+        },
+        "surface": {
+          "type": "combine.blend@2",
+          "params": {
+            "mode": "add"
+          },
+          "inputs": {
+            "in.a": "bed_level",
+            "in.b": "lake_d"
           }
         },
         "bed": {
@@ -427,7 +449,7 @@
           },
           "inputs": {
             "in.a": "dry",
-            "in.b": "lake_level",
+            "in.b": "surface",
             "mask.b": "lake_s.out"
           }
         }

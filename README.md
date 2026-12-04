@@ -65,7 +65,7 @@ manifest):
 | Trees | `tree-pack` | `pack.massifpack` with object layers of trees (Massif's Packs ▸ Share) |
 | Materials | `material-pack` | `pack.massifpack` with terrains, mixes, ground covers |
 | Presets | `preset` | `presets/pattern/*.json`: grounds of the Pattern tool (a name, a pattern, terrains and their weights) |
-| Node graphs | `graph-template` | `graphs/*.terrain.json`, as the Terrain Generator saves them; composite nodes under `composites/*.json` |
+| Node graphs | `graph-template` | `graphs/*.terrain.json`, as the Terrain Generator saves them; composite nodes under `composites/*.json`; SatMap palettes under `palettes/*.json` |
 | Maps | `map` | `map.massif` |
 | Village Packs, Architecture Packs | — | come with Massif 1.5, whose villages define them |
 | Shaders, Extensions | — | come with later versions of Massif |

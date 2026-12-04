@@ -574,8 +574,24 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
     elif kind == "graph-template":
         graphs = [f for f in under("graphs") if f.endswith(".terrain.json")]
         composites = [f for f in under("composites") if f.endswith(".json")]
-        if not graphs and not composites:
-            rep.error("node graphs are graphs under graphs/ (*.terrain.json) or composites under composites/ (*.json)")
+        palettes = [f for f in under("palettes") if f.endswith(".json")]
+        if not graphs and not composites and not palettes:
+            rep.error("node graphs are graphs under graphs/ (*.terrain.json), composites under composites/ (*.json) or SatMap palettes under palettes/ (*.json)")
+        hexc = re.compile(r"^#[0-9a-fA-F]{6}$")
+        def gradient(g):
+            return isinstance(g, list) and 2 <= len(g) <= 32 and all(isinstance(s, dict) and isinstance(s.get("at"), (int, float)) and 0 <= s["at"] <= 1 and isinstance(s.get("color"), str) and hexc.match(s["color"]) for s in g)
+        for f in palettes:
+            p = load_json(rep, pkg / f, f)
+            ok = (
+                isinstance(p, dict)
+                and isinstance(p.get("label"), str) and 0 < len(p["label"].strip()) <= 40
+                and isinstance(p.get("help", ""), str) and len(p.get("help", "")) <= 200
+                and gradient(p.get("ground")) and gradient(p.get("rock"))
+                and all(isinstance(p.get(k), str) and hexc.match(p[k]) for k in ("sediment", "gully"))
+                and isinstance(p.get("blocks", ""), str)
+            )
+            if p is not None and not ok:
+                rep.error("is not a SatMap palette: a label (40 characters at most), help, the ground's and the rock's gradients (stops of at and #rrggbb color), sediment and gully colours, and blocks (a palette Massif ships, e.g. volcanic)", f)
         for f in composites:
             c = load_json(rep, pkg / f, f)
             if c is not None and not (isinstance(c, dict) and isinstance(c.get("label"), str) and isinstance(c.get("nodes"), dict)):
