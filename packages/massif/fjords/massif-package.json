@@ -3,9 +3,9 @@
   "format": 1,
   "id": "massif.fjords",
   "name": "Fjords",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "graph-template",
-  "summary": "Deep U-shaped glacial troughs flooded by the sea, long branching arms between mountains that plunge into the water.",
+  "summary": "Fjord, a node of its own: deep U-shaped troughs flooded by the sea between steep mountains, and three SatMap palettes.",
   "authors": [
     {
       "name": "Massif",
@@ -21,7 +21,7 @@
     "sea",
     "mountains",
     "satmap",
-    "preset",
+    "node",
     "norway"
   ],
   "previews": [
@@ -32,7 +32,7 @@
   ],
   "cover": {
     "facts": [
-      "Ice valleys preset",
+      "Fjord node",
       "3 climates"
     ]
   },

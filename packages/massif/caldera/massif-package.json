@@ -3,9 +3,9 @@
   "format": 1,
   "id": "massif.caldera",
   "name": "Caldera",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "kind": "graph-template",
-  "summary": "Caldera, a preset of the Volcano node: a collapsed volcano with a crater lake and gullied ridges, and the Volcanic Night palette.",
+  "summary": "Caldera, a node of its own: a collapsed volcano with a crater lake and gullied ridges, and the Volcanic Night SatMap palette.",
   "authors": [
     {
       "name": "Massif",
@@ -21,7 +21,7 @@
     "erosion",
     "colours",
     "satmap",
-    "preset"
+    "node"
   ],
   "previews": [
     "previews/1.jpg",
@@ -30,7 +30,7 @@
   ],
   "cover": {
     "facts": [
-      "Volcano preset",
+      "Caldera node",
       "SatMap palette"
     ]
   },

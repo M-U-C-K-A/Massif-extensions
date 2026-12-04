@@ -6,74 +6,16 @@
   "size": 4096
  },
  "nodes": {
-  "m": {
-   "type": "mountain.alpine",
-   "params": {
-    "height": 460,
-    "base": 20,
-    "peak_spacing": 900,
-    "coverage": 0.85,
-    "seed": 7
-   }
-  },
-  "er": {
-   "type": "erosion.stream@3",
-   "inputs": {
-    "height": "m.height"
-   },
-   "params": {
-    "duration": 2.5,
-    "scale": 48,
-    "seed": 5
-   }
-  },
-  "ice": {
-   "type": "ice.valleys",
-   "inputs": {
-    "height": "er.height"
-   },
-   "params": {
-    "depth": 260,
-    "width": 220,
-    "smallest": 350,
-    "shape": 0.85,
-    "walls": 70,
-    "ela": -64
-   }
-  },
-  "drop": {
-   "type": "pattern.constant",
-   "params": {
-    "value": 90
-   }
-  },
-  "low": {
-   "type": "combine.blend@2",
-   "params": {
-    "mode": "subtract"
-   },
-   "inputs": {
-    "in.a": "ice.height",
-    "in.b": "drop"
-   }
-  },
-  "sea": {
-   "type": "water.sea",
-   "inputs": {
-    "height": "low"
-   },
-   "params": {
-    "level": 62,
-    "connected": false
-   }
+  "fjord": {
+   "type": "project:fjord"
   },
   "sat": {
    "type": "color.satmap",
    "inputs": {
-    "height": "low",
-    "flow": "er.flow",
-    "wear": "ice.wear",
-    "deposition": "er.deposition"
+    "height": "fjord.height",
+    "flow": "fjord.flow",
+    "wear": "fjord.wear",
+    "deposition": "fjord.deposition"
    },
    "params": {
     "palette": "custom",
@@ -121,9 +63,187 @@
   "out": {
    "type": "output.map",
    "inputs": {
-    "height": "low",
-    "water": "sea.water",
+    "height": "fjord.height",
+    "water": "fjord.water",
     "albedo": "sat.color"
+   }
+  }
+ },
+ "components": {
+  "project:fjord": {
+   "label": "Fjord",
+   "category": "Shapes",
+   "summary": "Deep U-shaped troughs the ice carved and the sea flooded: long branching arms between mountains whose walls plunge into the water.",
+   "outputs": [
+    {
+     "name": "height",
+     "label": "Height",
+     "from": "low"
+    },
+    {
+     "name": "water",
+     "label": "Water",
+     "from": "sea.water"
+    },
+    {
+     "name": "flow",
+     "label": "Flow",
+     "from": "er.flow"
+    },
+    {
+     "name": "wear",
+     "label": "Wear",
+     "from": "ice.wear"
+    },
+    {
+     "name": "deposition",
+     "label": "Deposition",
+     "from": "er.deposition"
+    }
+   ],
+   "exposed": [
+    {
+     "name": "steepness",
+     "label": "Steepness",
+     "help": "How steep the fjords' walls rise from the water, in degrees: 75 sheer as Geiranger, 35 gentle slopes.",
+     "targets": [
+      "ice.walls"
+     ],
+     "default": 70,
+     "min": 20,
+     "max": 80,
+     "category": "Shape",
+     "soft": [
+      30,
+      78
+     ],
+     "unit": "degrees"
+    },
+    {
+     "name": "depth",
+     "label": "Depth",
+     "help": "How deep the largest trough is scoured below the river's bed, in blocks.",
+     "targets": [
+      "ice.depth"
+     ],
+     "default": 260,
+     "min": 40,
+     "max": 600,
+     "category": "Shape",
+     "soft": [
+      120,
+      400
+     ],
+     "unit": "blocks"
+    },
+    {
+     "name": "width",
+     "label": "Width",
+     "help": "How wide the largest trough's floor is, in blocks; smaller arms narrower.",
+     "targets": [
+      "ice.width"
+     ],
+     "default": 220,
+     "min": 40,
+     "max": 1000,
+     "category": "Shape",
+     "soft": [
+      100,
+      500
+     ],
+     "unit": "blocks"
+    },
+    {
+     "name": "height",
+     "label": "Mountains",
+     "help": "How high the mountains rise between the fjords, in blocks.",
+     "targets": [
+      "m.height"
+     ],
+     "default": 460,
+     "min": 100,
+     "max": 800,
+     "category": "Shape",
+     "soft": [
+      250,
+      600
+     ],
+     "unit": "blocks"
+    },
+    {
+     "name": "seed",
+     "label": "Seed",
+     "help": "Another seed gives other mountains and other fjords.",
+     "targets": [
+      "m.seed",
+      "er.seed",
+      "ice.seed"
+     ]
+    }
+   ],
+   "nodes": {
+    "m": {
+     "type": "mountain.alpine",
+     "params": {
+      "height": 460,
+      "base": 20,
+      "peak_spacing": 900,
+      "coverage": 0.85,
+      "seed": 7
+     }
+    },
+    "er": {
+     "type": "erosion.stream@3",
+     "inputs": {
+      "height": "m.height"
+     },
+     "params": {
+      "duration": 2.5,
+      "scale": 48,
+      "seed": 5
+     }
+    },
+    "ice": {
+     "type": "ice.valleys",
+     "inputs": {
+      "height": "er.height"
+     },
+     "params": {
+      "depth": 260,
+      "width": 220,
+      "smallest": 350,
+      "shape": 0.85,
+      "walls": 70,
+      "ela": -64,
+      "seed": 2715639443
+     }
+    },
+    "drop": {
+     "type": "pattern.constant",
+     "params": {
+      "value": 90
+     }
+    },
+    "low": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "subtract"
+     },
+     "inputs": {
+      "in.a": "ice.height",
+      "in.b": "drop"
+     }
+    },
+    "sea": {
+     "type": "water.sea",
+     "inputs": {
+      "height": "low"
+     },
+     "params": {
+      "level": 62,
+      "connected": false
+     }
+    }
    }
   }
  }

@@ -6,24 +6,24 @@ or New Zealand's Milford Sound.
 
 Once installed:
 
-- **Fjord** is a preset of the **Ice valleys** node (Erosion): open its
-  first list and pick it under *From the Workshop*. It scours deep, wide,
-  flat-floored troughs. Its **Wall angle** is the fjord's steepness: about
-  75° for sheer walls dropping straight into the water, 35° for smooth
-  slopes. Put it after an Erosion node (the troughs follow the rivers'
-  valleys) and lower the land so that their floors lie under the sea.
-- **Three SatMap palettes**, the climate, in SatMap's **Palette** list under
+- **Fjord** is a node of its own, in the Node Library's **Custom nodes**:
+  mountains, their rivers' valleys scoured by the ice into deep, wide,
+  flat-floored troughs, and the sea let in. **Steepness** is the walls'
+  angle: about 75° for sheer walls dropping straight into the water, 35° for
+  smooth slopes; **Depth**, **Width** and **Mountains** shape the rest.
+  Connect its **Water** to the Map Output's Water, and its Flow, Wear and
+  Deposition to a SatMap.
+- **Three SatMap palettes**, the climate: pick one in SatMap's **Palette** list under
   *From the Workshop*:
   - **Fjord Green**: forest green slopes, meadows, grey rock and snow on the
     summits;
   - **Fjord Snow**: snow down to the mountains' shoulders, green only at the
     water's edge;
   - **Fjord Rock**: bare dark granite walls, as Milford Sound.
-- **The whole graph** (Alpine mountains, Erosion, Ice valleys with the
-  preset, the land lowered under a Sea, coloured Fjord Green) is in the
+- **The whole graph** (the Fjord node coloured Fjord Green by a SatMap) is in the
   Terrain Generator's Library, under *From the Workshop*. Switch the SatMap's
   palette for another climate.
 
-Needs a Massif built from 4 December 2026 or later (node presets).
+Needs Massif 1.4 or later.
 
 Free to use for anything (CC0).
