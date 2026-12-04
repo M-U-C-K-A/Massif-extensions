@@ -1,7 +1,8 @@
 # Winter Colours
 
-Three composite nodes for the Terrain Generator, in the Node Library's
-Composites once installed. Each colours a relief and gives the blocks Apply
+Three SatMap palettes for the Terrain Generator. Once installed, they are in
+SatMap's Palette list and in the Node Library under Winter Colours, as
+SatMap → Snowfield and so on. Each colours a relief and gives the blocks Apply
 lays to match:
 
 - **Snowfield**: snow from a third of the height up over grey scree, green
@@ -12,14 +13,10 @@ lays to match:
 - **Taiga Night**: dark spruce green low down, brown earth, grey stone, then
   snow on the tops. Lays grass, coarse dirt, stone and snow.
 
-Connect your relief to **Height** (and an Erosion node's Flow, Wear and
-Deposition for colours that follow its gullies). Connect its **Colour** to
-the Map Output's Albedo, and its **Terrain** to the Map Output's Terrain: Apply
-then lays exactly these blocks. Its settings: **Shift** moves the colours and
-the blocks together (negative: snow lower), Rock from, Variation, Seed. Open
-it to see or change its colour ramps.
-
-Picking one from the library copies it into your graph, so the graph keeps
-working on a computer where the package is not installed.
+Picking one sets a SatMap node to Custom with its colours, its blocks and its
+Shift (negative: snow lower), all of which stay yours to change. Connect your
+relief to SatMap's **Height** (and an Erosion node's Flow, Wear and Deposition
+for colours that follow its gullies), its **Colour** to the Map Output's
+Albedo and its **Terrain** to the Map Output's Terrain.
 
 Free to use for anything (CC0).

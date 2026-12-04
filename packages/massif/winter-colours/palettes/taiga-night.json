@@ -1,0 +1,51 @@
+{
+  "label": "Taiga Night",
+  "help": "Deep conifer greens in the valleys and on the lower slopes, snow above the tree line, all of it cool and dark under a blue night tint; lays grass, coarse dirt, stone and snow.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#173a2e"
+    },
+    {
+      "at": 0.3,
+      "color": "#1f4a39"
+    },
+    {
+      "at": 0.5,
+      "color": "#2a5a46"
+    },
+    {
+      "at": 0.56,
+      "color": "#6e8098"
+    },
+    {
+      "at": 0.62,
+      "color": "#9aabc2"
+    },
+    {
+      "at": 0.8,
+      "color": "#b4c2d6"
+    },
+    {
+      "at": 1.0,
+      "color": "#cad5e4"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#1f2733"
+    },
+    {
+      "at": 0.5,
+      "color": "#2a3442"
+    },
+    {
+      "at": 1.0,
+      "color": "#3a4656"
+    }
+  ],
+  "sediment": "#33463f",
+  "gully": "#070d14",
+  "blocks": "alpine"
+}

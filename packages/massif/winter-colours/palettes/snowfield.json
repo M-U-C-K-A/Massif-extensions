@@ -1,0 +1,37 @@
+{
+  "label": "Snowfield",
+  "help": "A white blanket over nearly everything, soft blue shadows in the hollows and gullies, bare dark rock only on the steepest cliffs; lays snow, packed ice and stone.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#d9e3ee"
+    },
+    {
+      "at": 0.3,
+      "color": "#e9f0f7"
+    },
+    {
+      "at": 0.7,
+      "color": "#f5f8fc"
+    },
+    {
+      "at": 1.0,
+      "color": "#fdfeff"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#30343b"
+    },
+    {
+      "at": 1.0,
+      "color": "#454b54"
+    }
+  ],
+  "sediment": "#dfe7f0",
+  "gully": "#9fb4cc",
+  "blocks": "ice",
+  "rock_from": 46,
+  "rock_to": 60
+}

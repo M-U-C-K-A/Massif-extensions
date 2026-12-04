@@ -1,0 +1,47 @@
+{
+  "label": "Frozen Coast",
+  "help": "Pale cyan-white ice everywhere, teal and blue-grey frozen water in the lowest ground, dark slate on the steep faces, cold blue shadows in the gullies; lays packed and blue ice and snow.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#3a7682"
+    },
+    {
+      "at": 0.04,
+      "color": "#6a9eab"
+    },
+    {
+      "at": 0.08,
+      "color": "#b7d4de"
+    },
+    {
+      "at": 0.14,
+      "color": "#d6e8ef"
+    },
+    {
+      "at": 0.6,
+      "color": "#e4f1f6"
+    },
+    {
+      "at": 1.0,
+      "color": "#f4fafc"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#232c36"
+    },
+    {
+      "at": 0.5,
+      "color": "#2e3946"
+    },
+    {
+      "at": 1.0,
+      "color": "#3c4a58"
+    }
+  ],
+  "sediment": "#a9c6d0",
+  "gully": "#5f7f9c",
+  "blocks": "ultra_ice"
+}
