@@ -1,0 +1,55 @@
+{
+  "label": "Volcanic Haze",
+  "help": "Volcanic Night under a teal haze: one washed cyan-teal over the rim and the slopes, darker in the gullies, a paler lake bed; lays basalt, blackstone, tuff and gravel.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#1b696d"
+    },
+    {
+      "at": 0.1,
+      "color": "#237f7f"
+    },
+    {
+      "at": 0.15,
+      "color": "#278785"
+    },
+    {
+      "at": 0.19,
+      "color": "#1b5761"
+    },
+    {
+      "at": 0.45,
+      "color": "#1c5c67"
+    },
+    {
+      "at": 0.75,
+      "color": "#1f626c"
+    },
+    {
+      "at": 1.0,
+      "color": "#236870"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#1a555c"
+    },
+    {
+      "at": 0.45,
+      "color": "#1c5962"
+    },
+    {
+      "at": 0.8,
+      "color": "#1f5f69"
+    },
+    {
+      "at": 1.0,
+      "color": "#22646e"
+    }
+  ],
+  "sediment": "#236469",
+  "gully": "#185258",
+  "blocks": "volcanic"
+}

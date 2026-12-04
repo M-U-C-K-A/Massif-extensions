@@ -14,6 +14,10 @@ Once installed:
 - **Volcanic Night** is a SatMap palette: pick it in SatMap's **Palette**
   list under *From the Workshop*. Dark navy and petrol-blue rock, the lowest
   ground turquoise; it lays basalt, blackstone, tuff and gravel.
+- **Volcanic Haze**, a second palette: the same ground under a teal haze,
+  one washed cyan-teal over the rim and the slopes, darker in the gullies.
+  Both palettes are also in the Node Library under Caldera, as *SatMap →
+  Volcanic Night* and *SatMap → Volcanic Haze*.
 - **The whole graph** (the Caldera node, coloured Volcanic Night)
   is in the Terrain Generator's Library, under *From the Workshop*.
 
