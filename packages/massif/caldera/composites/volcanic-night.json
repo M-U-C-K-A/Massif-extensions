@@ -1,0 +1,261 @@
+{
+  "label": "Volcanic Night",
+  "category": "Color",
+  "summary": "Dark navy and petrol-blue rock, rust orange on the slopes facing the sun, teal in the wet hollows, the lowest ground (a lake's bed) turquoise shading to deep teal; lays basalt, blackstone, tuff and gravel.",
+  "inputs": [
+    {
+      "name": "height",
+      "label": "Height",
+      "type": "height",
+      "help": "The relief to colour."
+    },
+    {
+      "name": "flow",
+      "label": "Flow",
+      "type": "mask",
+      "help": "Where water runs (an Erosion node's Flow): darkened toward the gully colour, teal in the wettest hollows.",
+      "optional": true
+    },
+    {
+      "name": "wear",
+      "label": "Wear",
+      "type": "mask",
+      "help": "Where the ground was worn away: rock shows.",
+      "optional": true
+    },
+    {
+      "name": "deposition",
+      "label": "Deposition",
+      "type": "mask",
+      "help": "Where sediment settled: the sediment colour.",
+      "optional": true
+    },
+    {
+      "name": "scree",
+      "label": "Scree",
+      "type": "mask",
+      "help": "Where scree lies (a Rock slide's Scree).",
+      "optional": true
+    },
+    {
+      "name": "cliffs",
+      "label": "Cliffs",
+      "type": "mask",
+      "help": "Bare faces (a Rock slide's Rock).",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "color",
+      "label": "Colour",
+      "from": "wet.color"
+    },
+    {
+      "name": "rock",
+      "label": "Rock",
+      "from": "satmap.rock"
+    },
+    {
+      "name": "terrain",
+      "label": "Terrain",
+      "from": "blocks.terrain"
+    }
+  ],
+  "exposed": [
+    {
+      "name": "sun",
+      "label": "Sun from",
+      "help": "Where the rusty slopes face, in degrees (0 east, 90 south, 180 west, 270 north): put the Render's sun there.",
+      "targets": [
+        "sunward.direction"
+      ],
+      "default": 200,
+      "min": -360,
+      "max": 360,
+      "unit": "degrees"
+    },
+    {
+      "name": "rust",
+      "label": "Rust",
+      "help": "How much of the sunward slopes turn rust orange.",
+      "targets": [
+        "mix.strength"
+      ],
+      "default": 0.85,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "shift",
+      "label": "Shift",
+      "help": "Moves the colours and the blocks up (negative) or down the slopes.",
+      "targets": [
+        "satmap.shift",
+        "blocks.shift"
+      ]
+    },
+    {
+      "name": "seed",
+      "label": "Seed",
+      "help": "Another seed gives another variation of the same colours.",
+      "targets": [
+        "satmap.seed",
+        "blocks.seed"
+      ]
+    }
+  ],
+  "nodes": {
+    "satmap": {
+      "type": "color.satmap",
+      "inputs": {
+        "height": "in.height",
+        "flow": "in.flow",
+        "wear": "in.wear",
+        "deposition": "in.deposition",
+        "scree": "in.scree",
+        "cliffs": "in.cliffs"
+      },
+      "params": {
+        "palette": "custom",
+        "ground": [
+          {
+            "at": 0.0,
+            "color": "#145a60"
+          },
+          {
+            "at": 0.1,
+            "color": "#2fa59c"
+          },
+          {
+            "at": 0.15,
+            "color": "#3cbfb0"
+          },
+          {
+            "at": 0.19,
+            "color": "#132036"
+          },
+          {
+            "at": 0.45,
+            "color": "#18304a"
+          },
+          {
+            "at": 0.75,
+            "color": "#22445c"
+          },
+          {
+            "at": 1.0,
+            "color": "#2f566a"
+          }
+        ],
+        "rock": [
+          {
+            "at": 0.0,
+            "color": "#0f1828"
+          },
+          {
+            "at": 0.45,
+            "color": "#16263c"
+          },
+          {
+            "at": 0.8,
+            "color": "#203a52"
+          },
+          {
+            "at": 1.0,
+            "color": "#2c4c62"
+          }
+        ],
+        "sediment": "#2f4a52",
+        "gully": "#0a1018",
+        "rock_from": 30,
+        "rock_to": 46,
+        "cavity": 0.7,
+        "detail": 0.9,
+        "tones": 0.6,
+        "variation": 0.45
+      }
+    },
+    "blocks": {
+      "type": "color.satmap",
+      "inputs": {
+        "height": "in.height",
+        "flow": "in.flow",
+        "wear": "in.wear",
+        "deposition": "in.deposition",
+        "scree": "in.scree",
+        "cliffs": "in.cliffs"
+      },
+      "params": {
+        "palette": "volcanic"
+      }
+    },
+    "sunward": {
+      "type": "mask.facing",
+      "inputs": {
+        "height": "in.height"
+      },
+      "params": {
+        "direction": 200,
+        "spread": 60,
+        "min_slope": 20
+      }
+    },
+    "steep": {
+      "type": "mask.slope",
+      "inputs": {
+        "height": "in.height"
+      },
+      "params": {
+        "from": 26,
+        "to": 44
+      }
+    },
+    "rustmask": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "multiply"
+      },
+      "inputs": {
+        "in.a": "sunward",
+        "in.b": "steep"
+      }
+    },
+    "rust": {
+      "type": "color.solid",
+      "params": {
+        "color": "#a24f26"
+      }
+    },
+    "mix": {
+      "type": "color.mix@2",
+      "params": {
+        "mode": "mix",
+        "strength": 0.85
+      },
+      "inputs": {
+        "in.a": "satmap.color",
+        "in.b": "rust",
+        "mask.b": "rustmask"
+      }
+    },
+    "teal": {
+      "type": "color.solid",
+      "params": {
+        "color": "#1e6f73"
+      }
+    },
+    "wet": {
+      "type": "color.mix@2",
+      "params": {
+        "mode": "mix",
+        "strength": 0.7
+      },
+      "inputs": {
+        "in.a": "mix",
+        "in.b": "teal",
+        "mask.b": "in.flow"
+      }
+    }
+  }
+}

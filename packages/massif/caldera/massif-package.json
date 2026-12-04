@@ -1,0 +1,38 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.caldera",
+  "name": "Caldera",
+  "version": "1.0.0",
+  "kind": "graph-template",
+  "summary": "A collapsed volcano with a turquoise crater lake amid dense eroded ridges, coloured Volcanic Night.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "volcano",
+    "caldera",
+    "lake",
+    "erosion",
+    "colours",
+    "satmap",
+    "composites"
+  ],
+  "previews": [
+    "previews/1.jpg",
+    "previews/2.jpg",
+    "previews/3.jpg"
+  ],
+  "cover": {
+    "facts": [
+      "Whole graph",
+      "2 composites"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}
