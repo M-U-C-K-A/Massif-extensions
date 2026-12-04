@@ -3,7 +3,7 @@
   "format": 1,
   "id": "massif.winter-colours",
   "name": "Winter Colours",
-  "version": "1.2.1",
+  "version": "1.2.0",
   "kind": "graph-template",
   "summary": "Three SatMap palettes that colour a relief for winter and lay its blocks: Snowfield, Frozen Coast and Taiga Night.",
   "authors": [
