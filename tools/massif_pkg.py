@@ -589,9 +589,11 @@ def check_kind(rep: Report, pkg: Path, m: dict, files: list[str]) -> None:
                 and gradient(p.get("ground")) and gradient(p.get("rock"))
                 and all(isinstance(p.get(k), str) and hexc.match(p[k]) for k in ("sediment", "gully"))
                 and isinstance(p.get("blocks", ""), str)
+                and isinstance(p.get("shift", 0), (int, float)) and -1 <= p.get("shift", 0) <= 1
+                and all(isinstance(p.get(k, 0), (int, float)) and 0 <= p.get(k, 0) <= 90 for k in ("rock_from", "rock_to"))
             )
             if p is not None and not ok:
-                rep.error("is not a SatMap palette: a label (40 characters at most), help, the ground's and the rock's gradients (stops of at and #rrggbb color), sediment and gully colours, and blocks (a palette Massif ships, e.g. volcanic)", f)
+                rep.error("is not a SatMap palette: a label (40 characters at most), help, the ground's and the rock's gradients (stops of at and #rrggbb color), sediment and gully colours, and blocks (a palette Massif ships, e.g. volcanic), and an optional shift (-1 to 1), rock_from and rock_to (degrees)", f)
         for f in composites:
             c = load_json(rep, pkg / f, f)
             if c is not None and not (isinstance(c, dict) and isinstance(c.get("label"), str) and isinstance(c.get("nodes"), dict)):
