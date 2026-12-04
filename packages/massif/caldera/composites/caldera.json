@@ -61,18 +61,18 @@
     {
       "name": "size",
       "label": "Size",
-      "help": "How large the volcano and its caldera are drawn: 0.35 fits a 4096-block terrain with room around it, 1 fills it.",
+      "help": "How large the caldera is drawn: 0.45 suits a 4096-block terrain with ridges all around, 1 fills it.",
       "targets": [
         "cone_s.scale",
         "hole_s.scale",
         "lake_s.scale",
         "bed_s.scale"
       ],
-      "default": 1,
-      "min": 0.1,
+      "default": 0.45,
+      "min": 0,
       "max": 1,
       "soft": [
-        0.5,
+        0,
         1
       ],
       "category": "Shape"
