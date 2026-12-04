@@ -1,10 +1,34 @@
 {
  "format": 1,
- "generated": "2026-12-04T17:30:27Z",
+ "generated": "2026-12-04T18:51:03Z",
  "packages": [
   {
    "id": "massif.caldera",
    "versions": [
+    {
+     "version": "1.0.3",
+     "name": "Caldera",
+     "summary": "Caldera, a node of its own: a collapsed volcano with a crater lake and gullied ridges, and the Volcanic Night SatMap palette.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.caldera-v1.0.3/massif.caldera-1.0.3.zip",
+     "sha256": "e5fd0141df4901c63775db6c6830a4287eed44ff126b346a6c580dc5777a2880",
+     "size": 531510,
+     "published": "2026-12-04T18:51:03Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.3/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.3/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.3/previews-2.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "Caldera node",
+       "SatMap palette"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.3/README.md",
+     "certified": false,
+     "yanked": false
+    },
     {
      "version": "1.0.2",
      "name": "Caldera",
@@ -93,12 +117,12 @@
     "erosion",
     "colours",
     "satmap",
-    "preset"
+    "node"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.0.2",
+   "latest": "1.0.3",
    "name": "Caldera",
-   "summary": "Caldera, a preset of the Volcano node: a collapsed volcano with a crater lake and gullied ridges, and the Volcanic Night palette.",
+   "summary": "Caldera, a node of its own: a collapsed volcano with a crater lake and gullied ridges, and the Volcanic Night SatMap palette.",
    "official": true
   },
   {
@@ -184,6 +208,31 @@
    "id": "massif.fjords",
    "versions": [
     {
+     "version": "1.0.1",
+     "name": "Fjords",
+     "summary": "Fjord, a node of its own: deep U-shaped troughs flooded by the sea between steep mountains, and three SatMap palettes.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.fjords-v1.0.1/massif.fjords-1.0.1.zip",
+     "sha256": "30af214b83650cbdf0cb37ecfb230b8198ee8d006df6ea74ac0c7edb0230948c",
+     "size": 1680570,
+     "published": "2026-12-04T18:51:03Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.1/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.1/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.1/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.1/previews-3.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "Fjord node",
+       "3 climates"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.1/README.md",
+     "certified": false,
+     "yanked": false
+    },
+    {
      "version": "1.0.0",
      "name": "Fjords",
      "summary": "Deep U-shaped glacial troughs flooded by the sea, long branching arms between mountains that plunge into the water.",
@@ -224,13 +273,13 @@
     "sea",
     "mountains",
     "satmap",
-    "preset",
+    "node",
     "norway"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.0.0",
+   "latest": "1.0.1",
    "name": "Fjords",
-   "summary": "Deep U-shaped glacial troughs flooded by the sea, long branching arms between mountains that plunge into the water.",
+   "summary": "Fjord, a node of its own: deep U-shaped troughs flooded by the sea between steep mountains, and three SatMap palettes.",
    "official": true
   },
   {
