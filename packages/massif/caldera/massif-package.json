@@ -3,9 +3,9 @@
   "format": 1,
   "id": "massif.caldera",
   "name": "Caldera",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "kind": "graph-template",
-  "summary": "Caldera, a node of its own: a collapsed volcano with a crater lake, and two SatMap palettes, Volcanic Night and Volcanic Haze.",
+  "summary": "Caldera, a node of its own: a wide caldera with a flat floor, gullied walls and sharp ridges around, plus two SatMap palettes.",
   "authors": [
     {
       "name": "Massif",
