@@ -1,0 +1,130 @@
+{
+ "format": "massif.terrain-graph",
+ "version": 3,
+ "terrain": {
+  "seed": 0,
+  "size": 4096
+ },
+ "nodes": {
+  "m": {
+   "type": "mountain.alpine",
+   "params": {
+    "height": 460,
+    "base": 20,
+    "peak_spacing": 900,
+    "coverage": 0.85,
+    "seed": 7
+   }
+  },
+  "er": {
+   "type": "erosion.stream@3",
+   "inputs": {
+    "height": "m.height"
+   },
+   "params": {
+    "duration": 2.5,
+    "scale": 48,
+    "seed": 5
+   }
+  },
+  "ice": {
+   "type": "ice.valleys",
+   "inputs": {
+    "height": "er.height"
+   },
+   "params": {
+    "depth": 260,
+    "width": 220,
+    "smallest": 350,
+    "shape": 0.85,
+    "walls": 70,
+    "ela": -64
+   }
+  },
+  "drop": {
+   "type": "pattern.constant",
+   "params": {
+    "value": 90
+   }
+  },
+  "low": {
+   "type": "combine.blend@2",
+   "params": {
+    "mode": "subtract"
+   },
+   "inputs": {
+    "in.a": "ice.height",
+    "in.b": "drop"
+   }
+  },
+  "sea": {
+   "type": "water.sea",
+   "inputs": {
+    "height": "low"
+   },
+   "params": {
+    "level": 62,
+    "connected": false
+   }
+  },
+  "sat": {
+   "type": "color.satmap",
+   "inputs": {
+    "height": "low",
+    "flow": "er.flow",
+    "wear": "ice.wear",
+    "deposition": "er.deposition"
+   },
+   "params": {
+    "palette": "custom",
+    "ground": [
+     {
+      "at": 0.0,
+      "color": "#2c4f24"
+     },
+     {
+      "at": 0.35,
+      "color": "#3d6b2c"
+     },
+     {
+      "at": 0.6,
+      "color": "#6f8f45"
+     },
+     {
+      "at": 0.78,
+      "color": "#8a8c80"
+     },
+     {
+      "at": 0.9,
+      "color": "#dfe6ea"
+     },
+     {
+      "at": 1.0,
+      "color": "#ffffff"
+     }
+    ],
+    "rock": [
+     {
+      "at": 0.0,
+      "color": "#3e4540"
+     },
+     {
+      "at": 1.0,
+      "color": "#7d827c"
+     }
+    ],
+    "sediment": "#7a8a52",
+    "gully": "#1d2e1a",
+    "blocks": "colours"
+   }
+  },
+  "out": {
+   "type": "output.map",
+   "inputs": {
+    "height": "low",
+    "water": "sea.water",
+    "albedo": "sat.color"
+   }
+  }
+ }
+}

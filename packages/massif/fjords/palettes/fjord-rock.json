@@ -1,0 +1,39 @@
+{
+  "label": "Fjord Rock",
+  "help": "Bare dark granite walls streaked with water, thin moss low down, a little snow on top, as Milford Sound.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#34452e"
+    },
+    {
+      "at": 0.25,
+      "color": "#454b44"
+    },
+    {
+      "at": 0.65,
+      "color": "#5a5f62"
+    },
+    {
+      "at": 0.9,
+      "color": "#b9c0c6"
+    },
+    {
+      "at": 1.0,
+      "color": "#eef1f4"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#1e2226"
+    },
+    {
+      "at": 1.0,
+      "color": "#454b51"
+    }
+  ],
+  "sediment": "#565b58",
+  "gully": "#121518",
+  "blocks": "colours"
+}
