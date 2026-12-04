@@ -1,10 +1,34 @@
 {
  "format": 1,
- "generated": "2026-12-04T01:44:39Z",
+ "generated": "2026-12-04T14:42:32Z",
  "packages": [
   {
    "id": "massif.caldera",
    "versions": [
+    {
+     "version": "1.0.2",
+     "name": "Caldera",
+     "summary": "Caldera, a preset of the Volcano node: a collapsed volcano with a crater lake and gullied ridges, and the Volcanic Night palette.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.caldera-v1.0.2/massif.caldera-1.0.2.zip",
+     "sha256": "357315d06de423f97a371e61de8bf2611517aba38d1016bf47b751929ea208f2",
+     "size": 530361,
+     "published": "2026-12-04T14:42:32Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.2/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.2/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.2/previews-2.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "Volcano preset",
+       "SatMap palette"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.2/README.md",
+     "certified": false,
+     "yanked": false
+    },
     {
      "version": "1.0.1",
      "name": "Caldera",
@@ -69,12 +93,12 @@
     "erosion",
     "colours",
     "satmap",
-    "composites"
+    "preset"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.0.1",
+   "latest": "1.0.2",
    "name": "Caldera",
-   "summary": "A collapsed volcano with a turquoise crater lake amid dense eroded ridges, coloured Volcanic Night.",
+   "summary": "Caldera, a preset of the Volcano node: a collapsed volcano with a crater lake and gullied ridges, and the Volcanic Night palette.",
    "official": true
   },
   {
