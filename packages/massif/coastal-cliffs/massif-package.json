@@ -1,0 +1,39 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.coastal-cliffs",
+  "name": "Coastal Cliffs",
+  "version": "1.0.0",
+  "kind": "graph-template",
+  "summary": "Sea Cliffs, a node of its own: sheer walls, a beach at their foot and sea stacks, with a Steepness setting and three wall palettes.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "cliffs",
+    "coast",
+    "sea",
+    "stacks",
+    "chalk",
+    "satmap",
+    "node"
+  ],
+  "previews": [
+    "previews/1.jpg",
+    "previews/2.jpg",
+    "previews/3.jpg",
+    "previews/4.jpg"
+  ],
+  "cover": {
+    "facts": [
+      "Sea Cliffs node",
+      "3 palettes"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

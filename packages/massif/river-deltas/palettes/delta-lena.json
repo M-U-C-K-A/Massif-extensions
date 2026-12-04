@@ -1,0 +1,39 @@
+{
+  "label": "Lena False Colour",
+  "help": "The Lena delta in false colour: green islands, orange and pink tundra on the higher ground, violet channels.",
+  "ground": [
+    {
+      "at": 0.5,
+      "color": "#6f8a2a"
+    },
+    {
+      "at": 0.65,
+      "color": "#9cbc3c"
+    },
+    {
+      "at": 0.775,
+      "color": "#c9d860"
+    },
+    {
+      "at": 0.875,
+      "color": "#d9a070"
+    },
+    {
+      "at": 1.0,
+      "color": "#e7b49a"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.5,
+      "color": "#8c5a6e"
+    },
+    {
+      "at": 1.0,
+      "color": "#c98aa0"
+    }
+  ],
+  "sediment": "#7b62b8",
+  "gully": "#3b2a7a",
+  "blocks": "colours"
+}

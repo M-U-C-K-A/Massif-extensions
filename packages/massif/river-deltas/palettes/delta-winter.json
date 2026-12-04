@@ -1,0 +1,39 @@
+{
+  "label": "Lena Winter",
+  "help": "The delta at the end of winter: brown tundra, snow lying on the higher ground, dark ice-free channels.",
+  "ground": [
+    {
+      "at": 0.5,
+      "color": "#6e5232"
+    },
+    {
+      "at": 0.675,
+      "color": "#93724a"
+    },
+    {
+      "at": 0.8,
+      "color": "#b8966a"
+    },
+    {
+      "at": 0.9,
+      "color": "#dfe3e6"
+    },
+    {
+      "at": 1.0,
+      "color": "#f6f8fa"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.5,
+      "color": "#5c4a38"
+    },
+    {
+      "at": 1.0,
+      "color": "#8a7660"
+    }
+  ],
+  "sediment": "#c9c2b4",
+  "gully": "#2a2018",
+  "blocks": "colours"
+}

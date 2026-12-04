@@ -1,0 +1,35 @@
+{
+  "label": "Lena Summer",
+  "help": "The delta in natural colour in high summer: lush green islands, paler grass on the levees, olive tundra.",
+  "ground": [
+    {
+      "at": 0.5,
+      "color": "#2f5e22"
+    },
+    {
+      "at": 0.675,
+      "color": "#4f8a2e"
+    },
+    {
+      "at": 0.825,
+      "color": "#7fae44"
+    },
+    {
+      "at": 1.0,
+      "color": "#a8c46a"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.5,
+      "color": "#5b6a4a"
+    },
+    {
+      "at": 1.0,
+      "color": "#8a9470"
+    }
+  ],
+  "sediment": "#9aa86a",
+  "gully": "#1f3a1c",
+  "blocks": "colours"
+}

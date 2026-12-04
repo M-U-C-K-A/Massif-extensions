@@ -1,0 +1,483 @@
+{
+ "format": "massif.terrain-graph",
+ "version": 3,
+ "terrain": {
+  "seed": 0,
+  "size": 1536
+ },
+ "nodes": {
+  "cliffs": {
+   "type": "project:sea-cliffs"
+  },
+  "sat": {
+   "type": "color.satmap",
+   "params": {
+    "palette": "custom",
+    "ground": [
+     {
+      "at": 0.0,
+      "color": "#2f8f8a"
+     },
+     {
+      "at": 0.3,
+      "color": "#c9c2ad"
+     },
+     {
+      "at": 0.36,
+      "color": "#5f8a3a"
+     },
+     {
+      "at": 0.7,
+      "color": "#6f9a44"
+     },
+     {
+      "at": 1.0,
+      "color": "#8aaa55"
+     }
+    ],
+    "rock": [
+     {
+      "at": 0.0,
+      "color": "#e9e5dc"
+     },
+     {
+      "at": 0.5,
+      "color": "#f7f5f0"
+     },
+     {
+      "at": 0.8,
+      "color": "#fbfaf7"
+     },
+     {
+      "at": 0.92,
+      "color": "#e2c08a"
+     },
+     {
+      "at": 1.0,
+      "color": "#cf9a58"
+     }
+    ],
+    "sediment": "#bdb6a6",
+    "gully": "#9a907e",
+    "blocks": "colours"
+   },
+   "inputs": {
+    "height": "cliffs.height",
+    "deposition": "cliffs.scree"
+   }
+  },
+  "out": {
+   "type": "output.map",
+   "inputs": {
+    "height": "cliffs.height",
+    "water": "cliffs.water",
+    "albedo": "sat.color"
+   }
+  }
+ },
+ "components": {
+  "project:sea-cliffs": {
+   "label": "Sea Cliffs",
+   "category": "Shapes",
+   "summary": "Sheer sea cliffs along a ragged coast, a shingle beach at their foot and tapering sea stacks standing off them, as \u00c9tretat, Big Sur or the Twelve Apostles.",
+   "outputs": [
+    {
+     "name": "height",
+     "label": "Height",
+     "from": "wear.height"
+    },
+    {
+     "name": "water",
+     "label": "Water",
+     "from": "sea.water"
+    },
+    {
+     "name": "scree",
+     "label": "Scree",
+     "from": "wear.talus"
+    }
+   ],
+   "exposed": [
+    {
+     "name": "steepness",
+     "label": "Steepness",
+     "help": "How steep the cliffs stand, in degrees: 80 sheer walls dropping into the sea, 40 slopes of crumbling rock.",
+     "targets": [
+      "wear.angle"
+     ],
+     "category": "Shape",
+     "default": 78,
+     "min": 20,
+     "max": 80,
+     "soft": [
+      40,
+      80
+     ],
+     "unit": "degrees"
+    },
+    {
+     "name": "height",
+     "label": "Cliff height",
+     "help": "How high the cliffs rise over the beach, in blocks.",
+     "targets": [
+      "wall.value"
+     ],
+     "category": "Shape",
+     "default": 70,
+     "min": 10,
+     "max": 200,
+     "soft": [
+      30,
+      120
+     ],
+     "unit": "blocks"
+    },
+    {
+     "name": "stacks",
+     "label": "Stacks",
+     "help": "How far out the sea stacks stand: higher, a wider band of them off the cliffs.",
+     "targets": [
+      "off.at"
+     ],
+     "category": "Shape",
+     "default": 0.43,
+     "min": 0.3,
+     "max": 0.48,
+     "soft": [
+      0.38,
+      0.47
+     ]
+    },
+    {
+     "name": "hills",
+     "label": "Hills",
+     "help": "How much the land rolls on top of the cliffs, in blocks.",
+     "targets": [
+      "hills.height"
+     ],
+     "category": "Shape",
+     "default": 12,
+     "min": 0,
+     "max": 60,
+     "soft": [
+      0,
+      30
+     ],
+     "unit": "blocks"
+    },
+    {
+     "name": "seed",
+     "label": "Seed",
+     "help": "Another seed gives another coast and other stacks.",
+     "targets": [
+      "wander.seed",
+      "f.seed",
+      "fine.seed",
+      "hills.seed",
+      "cells.seed",
+      "rag.seed",
+      "wear.seed"
+     ]
+    }
+   ],
+   "nodes": {
+    "grad": {
+     "type": "pattern.gradient",
+     "params": {
+      "kind": "linear",
+      "ends": [
+       {
+        "x": 0.5,
+        "z": 0.85
+       },
+       {
+        "x": 0.5,
+        "z": 0.15
+       }
+      ]
+     }
+    },
+    "wander": {
+     "type": "noise.fbm",
+     "params": {
+      "height": 0.45,
+      "base": -0.225,
+      "scale": 380,
+      "seed": 11
+     }
+    },
+    "f0": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "add"
+     },
+     "inputs": {
+      "in.a": "grad",
+      "in.b": "wander"
+     }
+    },
+    "f": {
+     "type": "adjust.warp",
+     "params": {
+      "amount": 90,
+      "scale": 220,
+      "seed": 12
+     },
+     "inputs": {
+      "in": "f0"
+     }
+    },
+    "fine": {
+     "type": "adjust.warp",
+     "params": {
+      "amount": 14,
+      "scale": 45,
+      "seed": 17
+     },
+     "inputs": {
+      "in": "f"
+     }
+    },
+    "land": {
+     "type": "mask.threshold",
+     "params": {
+      "at": 0.5,
+      "softness": 0.006
+     },
+     "inputs": {
+      "mask": "fine"
+     }
+    },
+    "beach": {
+     "type": "mask.threshold",
+     "params": {
+      "at": 0.482,
+      "softness": 0.006
+     },
+     "inputs": {
+      "mask": "fine"
+     }
+    },
+    "wall": {
+     "type": "pattern.constant",
+     "params": {
+      "value": 70
+     }
+    },
+    "hills": {
+     "type": "noise.fbm",
+     "params": {
+      "height": 12,
+      "base": 0,
+      "scale": 300,
+      "seed": 13
+     }
+    },
+    "top0": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "add"
+     },
+     "inputs": {
+      "in.a": "wall",
+      "in.b": "hills"
+     }
+    },
+    "top": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "multiply"
+     },
+     "inputs": {
+      "in.a": "land",
+      "in.b": "top0"
+     }
+    },
+    "shingle": {
+     "type": "pattern.constant",
+     "params": {
+      "value": 13
+     }
+    },
+    "beachh": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "multiply"
+     },
+     "inputs": {
+      "in.a": "beach",
+      "in.b": "shingle"
+     }
+    },
+    "floor": {
+     "type": "pattern.constant",
+     "params": {
+      "value": 50
+     }
+    },
+    "bed": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "add"
+     },
+     "inputs": {
+      "in.a": "floor",
+      "in.b": "beachh"
+     }
+    },
+    "ground": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "add"
+     },
+     "inputs": {
+      "in.a": "bed",
+      "in.b": "top"
+     }
+    },
+    "cells": {
+     "type": "noise.cells",
+     "params": {
+      "mode": "f1",
+      "scale": 70,
+      "jitter": 0.9,
+      "height": 1,
+      "seed": 14
+     }
+    },
+    "near": {
+     "type": "mask.threshold",
+     "params": {
+      "at": 0.17,
+      "softness": 0.12
+     },
+     "inputs": {
+      "mask": "cells"
+     }
+    },
+    "disc": {
+     "type": "mask.invert",
+     "inputs": {
+      "mask": "near"
+     }
+    },
+    "off": {
+     "type": "mask.threshold",
+     "params": {
+      "at": 0.43,
+      "softness": 0.01
+     },
+     "inputs": {
+      "mask": "f"
+     }
+    },
+    "offshore": {
+     "type": "mask.invert",
+     "inputs": {
+      "mask": "beach"
+     }
+    },
+    "zone": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "multiply"
+     },
+     "inputs": {
+      "in.a": "off",
+      "in.b": "offshore"
+     }
+    },
+    "stackm": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "multiply"
+     },
+     "inputs": {
+      "in.a": "disc",
+      "in.b": "zone"
+     }
+    },
+    "stackh0": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "add"
+     },
+     "inputs": {
+      "in.a": "wall",
+      "in.b": "shingle"
+     }
+    },
+    "rag": {
+     "type": "noise.fbm",
+     "params": {
+      "height": 0.7,
+      "base": 0.45,
+      "scale": 40,
+      "seed": 16
+     }
+    },
+    "stackm2": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "multiply"
+     },
+     "inputs": {
+      "in.a": "stackm",
+      "in.b": "rag"
+     }
+    },
+    "stackh": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "multiply"
+     },
+     "inputs": {
+      "in.a": "stackm2",
+      "in.b": "stackh0"
+     }
+    },
+    "stacks": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "add"
+     },
+     "inputs": {
+      "in.a": "floor",
+      "in.b": "stackh"
+     }
+    },
+    "raw": {
+     "type": "combine.blend@2",
+     "params": {
+      "mode": "max"
+     },
+     "inputs": {
+      "in.a": "ground",
+      "in.b": "stacks"
+     }
+    },
+    "wear": {
+     "type": "erosion.thermal",
+     "params": {
+      "angle": 78,
+      "iterations": 120,
+      "strength": 0.5,
+      "seed": 15
+     },
+     "inputs": {
+      "height": "raw"
+     }
+    },
+    "sea": {
+     "type": "water.sea",
+     "params": {
+      "level": 62
+     },
+     "inputs": {
+      "height": "wear.height"
+     }
+    }
+   }
+  }
+ }
+}

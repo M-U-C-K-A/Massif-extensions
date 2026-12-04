@@ -1,0 +1,47 @@
+{
+  "label": "Big Sur",
+  "help": "Steep earthy walls of brown and ochre rock, golden grass and dark scrub on top, dark sand at the foot.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#2c6a78"
+    },
+    {
+      "at": 0.3,
+      "color": "#6a5a48"
+    },
+    {
+      "at": 0.36,
+      "color": "#8a7a40"
+    },
+    {
+      "at": 0.7,
+      "color": "#a89048"
+    },
+    {
+      "at": 1.0,
+      "color": "#5a6a34"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#4a3a2c"
+    },
+    {
+      "at": 0.4,
+      "color": "#6e5440"
+    },
+    {
+      "at": 0.75,
+      "color": "#8c6c4c"
+    },
+    {
+      "at": 1.0,
+      "color": "#a88a62"
+    }
+  ],
+  "sediment": "#6a5c4c",
+  "gully": "#33281e",
+  "blocks": "colours"
+}
