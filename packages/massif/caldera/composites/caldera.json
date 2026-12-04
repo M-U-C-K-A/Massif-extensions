@@ -1,0 +1,133 @@
+{
+  "label": "Caldera",
+  "category": "Shapes",
+  "summary": "A volcano whose top fell in: an irregular, notched rim, steep walls down to a flat floor holding a crater lake, deep gullies between sharp ridges outside.",
+  "outputs": [
+    {
+      "name": "height",
+      "label": "Height",
+      "from": "v.height"
+    },
+    {
+      "name": "water",
+      "label": "Water",
+      "from": "v.water"
+    },
+    {
+      "name": "mask",
+      "label": "Mask",
+      "from": "v.mask"
+    }
+  ],
+  "exposed": [
+    {
+      "name": "size",
+      "label": "Size",
+      "help": "How large the caldera is drawn: 0.25 to 0.45 suits a 4096-block terrain, 1 fills a far larger one.",
+      "targets": [
+        "v.size"
+      ],
+      "default": 0.35,
+      "min": 0.1,
+      "max": 1.5,
+      "category": "Shape",
+      "soft": [
+        0.25,
+        0.45
+      ]
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "help": "How far below the rim the caldera's flat floor lies, in blocks.",
+      "targets": [
+        "v.crater_depth"
+      ],
+      "default": 220,
+      "min": 20,
+      "max": 380,
+      "category": "Shape",
+      "soft": [
+        60,
+        340
+      ],
+      "unit": "blocks"
+    },
+    {
+      "name": "lake",
+      "label": "Lake",
+      "help": "How deep the crater lake stands over the floor, in blocks; 0 leaves the floor dry. Connect Water to the Map Output's Water.",
+      "targets": [
+        "v.lake"
+      ],
+      "default": 24,
+      "min": 0,
+      "max": 300,
+      "category": "Shape",
+      "soft": [
+        0,
+        80
+      ],
+      "unit": "blocks"
+    },
+    {
+      "name": "erosion",
+      "label": "Erosion",
+      "help": "How worn the outer slopes are: deeper gullies and sharper ridges between them.",
+      "targets": [
+        "v.erosion"
+      ],
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "category": "Erosion"
+    },
+    {
+      "name": "gullies",
+      "label": "Gullies",
+      "help": "How deeply the gullies cut the outer slopes.",
+      "targets": [
+        "v.gullies"
+      ],
+      "default": 0.8,
+      "min": 0,
+      "max": 1,
+      "category": "Erosion"
+    },
+    {
+      "name": "seed",
+      "label": "Seed",
+      "help": "Another seed gives another caldera of the same kind.",
+      "targets": [
+        "v.seed"
+      ]
+    }
+  ],
+  "nodes": {
+    "v": {
+      "type": "mountain.volcano",
+      "params": {
+        "kind": "collapsed",
+        "volcanoes": [
+          {
+            "x": 0.5,
+            "z": 0.5,
+            "height": 360,
+            "radius": 3000
+          }
+        ],
+        "size": 0.35,
+        "base": 64,
+        "crater": 0.36,
+        "crater_depth": 220,
+        "gullies": 0.8,
+        "gully_count": 40,
+        "cones": 1,
+        "roughness": 0.7,
+        "erosion": 0.5,
+        "lake": 24,
+        "seed": 869085153
+      }
+    }
+  }
+}
