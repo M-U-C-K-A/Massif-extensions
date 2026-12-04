@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-04T14:42:32Z",
+ "generated": "2026-12-04T17:30:27Z",
  "packages": [
   {
    "id": "massif.caldera",
@@ -178,6 +178,59 @@
    "latest": "0.1.0",
    "name": "Christmas Market",
    "summary": "Striped market stalls, lampposts and a decorated tree round the square of a winter village. Early version.",
+   "official": true
+  },
+  {
+   "id": "massif.fjords",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Fjords",
+     "summary": "Deep U-shaped glacial troughs flooded by the sea, long branching arms between mountains that plunge into the water.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.fjords-v1.0.0/massif.fjords-1.0.0.zip",
+     "sha256": "3f374a3aa1136f7108a8a236d27ce87cc256c8e32f52ef98aca9811b5c4de7f1",
+     "size": 1679199,
+     "published": "2026-12-04T17:30:27Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.0/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.0/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.0/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.0/previews-3.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "Ice valleys preset",
+       "3 climates"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "graph-template",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "fjords",
+    "glacier",
+    "coast",
+    "sea",
+    "mountains",
+    "satmap",
+    "preset",
+    "norway"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Fjords",
+   "summary": "Deep U-shaped glacial troughs flooded by the sea, long branching arms between mountains that plunge into the water.",
    "official": true
   },
   {
