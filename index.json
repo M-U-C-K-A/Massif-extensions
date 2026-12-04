@@ -1,7 +1,58 @@
 {
  "format": 1,
- "generated": "2026-12-03T21:31:25Z",
+ "generated": "2026-12-04T00:35:14Z",
  "packages": [
+  {
+   "id": "massif.caldera",
+   "versions": [
+    {
+     "version": "1.0.0",
+     "name": "Caldera",
+     "summary": "A collapsed volcano with a turquoise crater lake amid dense eroded ridges, coloured Volcanic Night.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.caldera-v1.0.0/massif.caldera-1.0.0.zip",
+     "sha256": "d0daeebf5ce08917f13fa57131d9491398821fe64004be0426780dcfaf81c6d6",
+     "size": 1172199,
+     "published": "2026-12-04T00:35:14Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.0/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.0/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.0/previews-2.jpg"
+     ],
+     "cover": {
+      "facts": [
+       "Whole graph",
+       "2 composites"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.0/README.md",
+     "certified": false,
+     "yanked": false
+    }
+   ],
+   "kind": "graph-template",
+   "authors": [
+    {
+     "name": "Massif",
+     "github": "M-U-C-K-A"
+    }
+   ],
+   "licence": "CC0-1.0",
+   "tags": [
+    "volcano",
+    "caldera",
+    "lake",
+    "erosion",
+    "colours",
+    "satmap",
+    "composites"
+   ],
+   "source": "https://github.com/M-U-C-K-A/Massif-extensions",
+   "latest": "1.0.0",
+   "name": "Caldera",
+   "summary": "A collapsed volcano with a turquoise crater lake amid dense eroded ridges, coloured Volcanic Night.",
+   "official": true
+  },
   {
    "id": "massif.christmas-brushes",
    "versions": [
