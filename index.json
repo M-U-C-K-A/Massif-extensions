@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-04T18:51:03Z",
+ "generated": "2026-12-04T19:13:57Z",
  "packages": [
   {
    "id": "massif.caldera",
@@ -681,6 +681,29 @@
    "id": "massif.winter-colours",
    "versions": [
     {
+     "version": "1.2.0",
+     "name": "Winter Colours",
+     "summary": "Three SatMap palettes that colour a relief for winter and lay its blocks: Snowfield, Frozen Coast and Taiga Night.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.winter-colours-v1.2.0/massif.winter-colours-1.2.0.zip",
+     "sha256": "db0b354dc8db306e10fd4de2b0226a9fd8376da916feada8d6250577f742e0f9",
+     "size": 1313066,
+     "published": "2026-12-04T19:13:57Z",
+     "icon": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.2.0/icon.png",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.2.0/previews-0.png"
+     ],
+     "cover": {
+      "facts": [
+       "3 palettes",
+       "Colours + blocks"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.winter-colours/1.2.0/README.md",
+     "certified": false,
+     "yanked": false
+    },
+    {
      "version": "1.1.0",
      "name": "Winter Colours",
      "summary": "Three composite nodes that colour a relief for winter and lay its blocks: Snowfield, Frozen Coast and Taiga Night.",
@@ -734,12 +757,12 @@
     "snow",
     "colours",
     "satmap",
-    "composites"
+    "palettes"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.1.0",
+   "latest": "1.2.0",
    "name": "Winter Colours",
-   "summary": "Three composite nodes that colour a relief for winter and lay its blocks: Snowfield, Frozen Coast and Taiga Night.",
+   "summary": "Three SatMap palettes that colour a relief for winter and lay its blocks: Snowfield, Frozen Coast and Taiga Night.",
    "official": true
   },
   {
