@@ -1,0 +1,51 @@
+{
+  "label": "Chalk Coast",
+  "help": "White chalk walls stained ochre and rust, short green turf on top, a turquoise sea over pale shallows, as \u00c9tretat.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#2f8f8a"
+    },
+    {
+      "at": 0.3,
+      "color": "#c9c2ad"
+    },
+    {
+      "at": 0.36,
+      "color": "#5f8a3a"
+    },
+    {
+      "at": 0.7,
+      "color": "#6f9a44"
+    },
+    {
+      "at": 1.0,
+      "color": "#8aaa55"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#e9e5dc"
+    },
+    {
+      "at": 0.5,
+      "color": "#f7f5f0"
+    },
+    {
+      "at": 0.8,
+      "color": "#fbfaf7"
+    },
+    {
+      "at": 0.92,
+      "color": "#e2c08a"
+    },
+    {
+      "at": 1.0,
+      "color": "#cf9a58"
+    }
+  ],
+  "sediment": "#bdb6a6",
+  "gully": "#9a907e",
+  "blocks": "colours"
+}

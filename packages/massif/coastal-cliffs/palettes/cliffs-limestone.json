@@ -1,0 +1,47 @@
+{
+  "label": "Limestone Stacks",
+  "help": "Cream and honey limestone walls and stacks in a green-blue sea, low heath on top, as the Twelve Apostles.",
+  "ground": [
+    {
+      "at": 0.0,
+      "color": "#2a8a86"
+    },
+    {
+      "at": 0.3,
+      "color": "#d8c8a0"
+    },
+    {
+      "at": 0.36,
+      "color": "#7a8a4a"
+    },
+    {
+      "at": 0.7,
+      "color": "#8e9a5a"
+    },
+    {
+      "at": 1.0,
+      "color": "#a0a066"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.0,
+      "color": "#a8865a"
+    },
+    {
+      "at": 0.4,
+      "color": "#cfae7c"
+    },
+    {
+      "at": 0.75,
+      "color": "#e2c896"
+    },
+    {
+      "at": 1.0,
+      "color": "#efdcb4"
+    }
+  ],
+  "sediment": "#d2c09a",
+  "gully": "#8a6a44",
+  "blocks": "colours"
+}

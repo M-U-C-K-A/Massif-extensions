@@ -1,0 +1,40 @@
+{
+  "$schema": "https://m-u-c-k-a.github.io/Massif-extensions/schema/massif-package.schema.json",
+  "format": 1,
+  "id": "massif.river-deltas",
+  "name": "River Deltas",
+  "version": "1.0.0",
+  "kind": "graph-template",
+  "summary": "River Delta, a node of its own: channels fanning out into the sea, braided islands and small lakes, with five satellite-colour palettes.",
+  "authors": [
+    {
+      "name": "Massif",
+      "github": "M-U-C-K-A"
+    }
+  ],
+  "licence": "CC0-1.0",
+  "massif": ">=1.4.0",
+  "tags": [
+    "delta",
+    "river",
+    "water",
+    "lakes",
+    "coast",
+    "satmap",
+    "node",
+    "satellite"
+  ],
+  "previews": [
+    "previews/1.jpg",
+    "previews/2.jpg",
+    "previews/3.jpg",
+    "previews/4.jpg"
+  ],
+  "cover": {
+    "facts": [
+      "River Delta node",
+      "5 palettes"
+    ]
+  },
+  "source": "https://github.com/M-U-C-K-A/Massif-extensions"
+}

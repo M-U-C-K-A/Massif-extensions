@@ -1,0 +1,35 @@
+{
+  "label": "Bird's-foot Marsh",
+  "help": "Green marsh fingers reaching into a blue-green sea, grey-green silt along the channels, as the Mississippi from above.",
+  "ground": [
+    {
+      "at": 0.5,
+      "color": "#3e6a3a"
+    },
+    {
+      "at": 0.7,
+      "color": "#5f8a4a"
+    },
+    {
+      "at": 0.875,
+      "color": "#8aa866"
+    },
+    {
+      "at": 1.0,
+      "color": "#b4c08a"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.5,
+      "color": "#6a7464"
+    },
+    {
+      "at": 1.0,
+      "color": "#9aa494"
+    }
+  ],
+  "sediment": "#a9ad8c",
+  "gully": "#24402e",
+  "blocks": "colours"
+}

@@ -1,0 +1,257 @@
+{
+  "label": "River Delta",
+  "category": "Shapes",
+  "summary": "A river fanning out into the sea through branching channels, with braided islands and many small lakes between them, as the Lena or the Mississippi.",
+  "outputs": [
+    {
+      "name": "height",
+      "label": "Height",
+      "from": "land"
+    },
+    {
+      "name": "water",
+      "label": "Water",
+      "from": "sea.water"
+    },
+    {
+      "name": "channels",
+      "label": "Channels",
+      "from": "wide"
+    }
+  ],
+  "exposed": [
+    {
+      "name": "depth",
+      "label": "Channel depth",
+      "help": "How deep the largest channels are cut into the delta, in blocks; the smallest are shallower.",
+      "targets": [
+        "cut.value"
+      ],
+      "category": "Shape",
+      "default": 24,
+      "min": 4,
+      "max": 60,
+      "soft": [
+        8,
+        40
+      ],
+      "unit": "blocks"
+    },
+    {
+      "name": "width",
+      "label": "Channel width",
+      "help": "How wide the channels spread, in blocks.",
+      "targets": [
+        "wide.radius"
+      ],
+      "category": "Shape",
+      "default": 10,
+      "min": 2,
+      "max": 40,
+      "soft": [
+        4,
+        20
+      ],
+      "unit": "blocks"
+    },
+    {
+      "name": "branches",
+      "label": "Branches",
+      "help": "How many small channels branch off the large ones.",
+      "targets": [
+        "flow.spread"
+      ],
+      "category": "Shape",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "soft": [
+        0.1,
+        0.6
+      ]
+    },
+    {
+      "name": "lakes",
+      "label": "Lakes",
+      "help": "How bumpy the delta's ground is: higher, more small lakes between the channels, in blocks.",
+      "targets": [
+        "bumps.height"
+      ],
+      "category": "Shape",
+      "default": 8,
+      "min": 0,
+      "max": 24,
+      "soft": [
+        2,
+        14
+      ],
+      "unit": "blocks"
+    },
+    {
+      "name": "seed",
+      "label": "Seed",
+      "help": "Another seed gives other channels and islands.",
+      "targets": [
+        "bumps.seed",
+        "plain.seed",
+        "rough.seed",
+        "flow.seed"
+      ]
+    }
+  ],
+  "nodes": {
+    "fan": {
+      "type": "pattern.gradient",
+      "params": {
+        "kind": "radial",
+        "ends": [
+          {
+            "x": 0.5,
+            "z": 1.0
+          },
+          {
+            "x": 0.5,
+            "z": 0.3
+          }
+        ],
+        "base": 66,
+        "height": -12,
+        "profile": [
+          [
+            0,
+            0
+          ],
+          [
+            0.6,
+            0.45
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "bumps": {
+      "type": "noise.fbm",
+      "params": {
+        "height": 8,
+        "base": -4,
+        "scale": 260,
+        "seed": 3
+      }
+    },
+    "plain0": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "fan",
+        "in.b": "bumps"
+      }
+    },
+    "plain": {
+      "type": "adjust.warp",
+      "inputs": {
+        "in": "plain0"
+      },
+      "params": {
+        "amount": 260,
+        "scale": 900,
+        "seed": 3
+      }
+    },
+    "cone": {
+      "type": "pattern.gradient",
+      "params": {
+        "kind": "radial",
+        "ends": [
+          {
+            "x": 0.5,
+            "z": 1.0
+          },
+          {
+            "x": 0.5,
+            "z": 0.25
+          }
+        ],
+        "base": 20,
+        "height": 300
+      }
+    },
+    "rough": {
+      "type": "noise.fbm",
+      "params": {
+        "height": 60,
+        "scale": 420,
+        "seed": 4
+      }
+    },
+    "inv": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "cone",
+        "in.b": "rough"
+      }
+    },
+    "flow": {
+      "type": "water.flow",
+      "inputs": {
+        "height": "inv"
+      },
+      "params": {
+        "spread": 0.25,
+        "seed": 3
+      }
+    },
+    "wide": {
+      "type": "adjust.blur",
+      "inputs": {
+        "in": "flow"
+      },
+      "params": {
+        "radius": 10
+      }
+    },
+    "cut": {
+      "type": "pattern.constant",
+      "params": {
+        "value": 24
+      }
+    },
+    "dig": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "multiply"
+      },
+      "inputs": {
+        "in.a": "wide",
+        "in.b": "cut"
+      }
+    },
+    "land": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "subtract"
+      },
+      "inputs": {
+        "in.a": "plain",
+        "in.b": "dig"
+      }
+    },
+    "sea": {
+      "type": "water.sea",
+      "inputs": {
+        "height": "land"
+      },
+      "params": {
+        "level": 62,
+        "connected": false
+      }
+    }
+  }
+}

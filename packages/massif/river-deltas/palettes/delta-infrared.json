@@ -1,0 +1,35 @@
+{
+  "label": "Mississippi Infrared",
+  "help": "The bird's-foot delta in infrared: marsh and levees in red and pink, mud in salmon, dark channels.",
+  "ground": [
+    {
+      "at": 0.5,
+      "color": "#9c2a3e"
+    },
+    {
+      "at": 0.675,
+      "color": "#d03c55"
+    },
+    {
+      "at": 0.85,
+      "color": "#e8667a"
+    },
+    {
+      "at": 1.0,
+      "color": "#f39aa6"
+    }
+  ],
+  "rock": [
+    {
+      "at": 0.5,
+      "color": "#a07070"
+    },
+    {
+      "at": 1.0,
+      "color": "#d8b0a8"
+    }
+  ],
+  "sediment": "#d98a7a",
+  "gully": "#3c1622",
+  "blocks": "colours"
+}
