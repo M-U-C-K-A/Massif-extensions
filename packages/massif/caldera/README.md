@@ -1,21 +1,26 @@
 # Caldera
 
-A volcano whose top fell in: a wide caldera ringed by steep walls, a crater
-lake on its floor, and dense ridges cut by fine gullies all around, coloured
-dark navy and petrol blue with rust on the slopes that face the sun.
+A volcano whose top fell in: a wide caldera with a flat, green floor ringed
+by steep walls cut by gullies, amid sharp ridges that rivers have carved all
+around.
 
 Once installed:
 
-- **Caldera** is a node of its own, in the Node Library's **Custom nodes**:
-  a collapsed volcano with **Size** (0.25–0.45 suits a 4096-block terrain),
-  **Depth** (the flat floor under the rim), **Lake** (the water over the
-  floor), **Erosion** and **Gullies**. Connect its **Water** to the Map
-  Output's Water for the lake.
+- **Caldera** is a node of its own, in the Node Library's **Custom nodes**.
+  Open it to see how it is made: a volcano whose top is cut away, ridges
+  added, two passes of rivers, fine gullies and rock slides, and the floor
+  levelled. Its settings: **Size** (1 fills a 4096-block terrain), **Depth**
+  (how far the floor lies under the rim), **Lake** (water over the floor; 0
+  leaves it dry), **Erosion** (how long the rivers cut), **Gullies** and
+  **Seed**. Connect its **Water** to the Map Output's Water for the lake.
 - **Volcanic Night** is a SatMap palette: pick it in SatMap's **Palette**
   list under *From the Workshop*. Dark navy and petrol-blue rock, the lowest
   ground turquoise; it lays basalt, blackstone, tuff and gravel.
-- **The whole graph** (the Caldera node, coloured Volcanic Night)
-  is in the Terrain Generator's Library, under *From the Workshop*.
+- **Volcanic Haze**, a second palette: the same ground under a teal haze,
+  one washed cyan-teal over the rim and the slopes, darker in the gullies.
+  Both palettes are also in the Node Library under Caldera, as *SatMap →
+  Volcanic Night* and *SatMap → Volcanic Haze*.
+- **The whole graph** (the Caldera node in natural colours) is in the Terrain Generator's Library, under *From the Workshop*.
 
 Needs Massif 1.4 or later.
 
