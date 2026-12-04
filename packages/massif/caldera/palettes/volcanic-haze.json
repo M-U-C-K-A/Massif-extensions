@@ -1,6 +1,6 @@
 {
   "label": "Volcanic Haze",
-  "help": "Volcanic Night under a teal haze: one washed cyan-teal over the rim and the slopes, darker in the gullies, a paler lake bed; lays basalt, blackstone, tuff and gravel.",
+  "help": "A volcano under a teal haze, as in false-colour satellite pictures: washed cyan-teal, darker gullies, a paler lake bed; lays basalt, blackstone, tuff, gravel.",
   "ground": [
     {
       "at": 0.0,
