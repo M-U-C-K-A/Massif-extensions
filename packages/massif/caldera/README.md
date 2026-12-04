@@ -13,13 +13,13 @@ Once installed:
   (how far the floor lies under the rim), **Lake** (water over the floor; 0
   leaves it dry), **Erosion** (how long the rivers cut), **Gullies** and
   **Seed**. Connect its **Water** to the Map Output's Water for the lake.
-- **Volcanic Night** is a SatMap palette: pick it in SatMap's **Palette**
-  list under *From the Workshop*. Dark navy and petrol-blue rock, the lowest
-  ground turquoise; it lays basalt, blackstone, tuff and gravel.
-- **Volcanic Haze**, a second palette: the same ground under a teal haze,
-  one washed cyan-teal over the rim and the slopes, darker in the gullies.
-  Both palettes are also in the Node Library under Caldera, as *SatMap →
-  Volcanic Night* and *SatMap → Volcanic Haze*.
+- **Volcanic Haze** is a SatMap palette: pick it in SatMap's **Palette**
+  list under *From the Workshop*, or in the Node Library under Caldera as
+  *SatMap → Volcanic Haze*. The ground under a teal haze, after satellite
+  pictures in false colour: one washed cyan-teal over the rim and the
+  slopes, darker in the gullies, a paler lake bed. The colours are the
+  preview's; Apply lays real blocks, basalt, blackstone, tuff and gravel,
+  which the Render side shows dark grey and brown.
 - **The whole graph** (the Caldera node in natural colours) is in the Terrain Generator's Library, under *From the Workshop*.
 
 Needs Massif 1.4 or later.
