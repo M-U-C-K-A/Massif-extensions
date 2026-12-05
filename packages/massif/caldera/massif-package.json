@@ -3,7 +3,7 @@
   "format": 1,
   "id": "massif.caldera",
   "name": "Caldera",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "kind": "graph-template",
   "summary": "Caldera, a node of its own: a wide caldera with a flat floor, gullied walls and sharp ridges around, plus a SatMap palette.",
   "authors": [
@@ -26,9 +26,11 @@
   "previews": [
     "previews/1.jpg",
     "previews/2.jpg",
-    "previews/3.jpg"
+    "previews/3.jpg",
+    "previews/4.jpg"
   ],
   "cover": {
+    "show": "previews/3.jpg",
     "facts": [
       "Caldera node",
       "1 palette"
