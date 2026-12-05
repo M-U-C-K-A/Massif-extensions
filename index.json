@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-05T20:31:10Z",
+ "generated": "2026-12-05T22:04:28Z",
  "packages": [
   {
    "id": "massif.caldera",
@@ -1113,7 +1113,7 @@
      },
      "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z/1.0.0/README.md",
      "certified": false,
-     "yanked": false
+     "yanked": true
     }
    ],
    "kind": "map",
@@ -1163,7 +1163,7 @@
      },
      "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.showcase-a-z-graph/1.0.0/README.md",
      "certified": false,
-     "yanked": false
+     "yanked": true
     }
    ],
    "kind": "graph-template",
