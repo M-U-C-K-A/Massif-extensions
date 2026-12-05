@@ -9,7 +9,7 @@ Once installed:
 - **Caldera** is a node of its own, in the Node Library's **Custom nodes**.
   Open it to see how it is made: a volcano whose top is cut away, ridges
   added, two passes of rivers, fine gullies and rock slides, and the floor
-  levelled. Its settings: **Size** (0 to 1; 0.45 suits a 4096-block terrain, 1 fills it), **Depth**
+  levelled. Its settings: **Eye** (where on the map its middle lies), **Size** (0 to 1; 0.45 suits a 4096-block terrain, 1 fills it), **Depth**
   (how far the floor lies under the rim), **Lake** (water over the floor; 0
   leaves it dry), **Erosion** (how long the rivers cut), **Rills** (the fine furrows on every slope) and
   **Seed**. Connect its **Water** to the Map Output's Water for the lake.

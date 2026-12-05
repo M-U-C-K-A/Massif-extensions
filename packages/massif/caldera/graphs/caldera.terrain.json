@@ -87,6 +87,22 @@
    ],
    "exposed": [
     {
+     "name": "eye",
+     "label": "Eye",
+     "help": "Where the caldera's middle lies on the map: the cone, its crater and its lake move with it.",
+     "targets": [
+      "cone_s.centre",
+      "hole_s.centre",
+      "lake_s.centre",
+      "bed_s.centre"
+     ],
+     "category": "Shape",
+     "default": {
+      "x": 0.5,
+      "z": 0.5
+     }
+    },
+    {
      "name": "seed",
      "label": "Seed",
      "help": "Another seed gives another caldera of the same kind.",

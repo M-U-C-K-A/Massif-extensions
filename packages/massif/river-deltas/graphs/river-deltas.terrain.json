@@ -102,6 +102,20 @@
      "unit": "degrees"
     },
     {
+     "name": "centre",
+     "label": "Centre",
+     "help": "Where the delta's middle lies on the map; it moves the whole delta, coast and channels, before Rotation turns it.",
+     "targets": [
+      "rt.centre",
+      "rc.centre"
+     ],
+     "category": "Shape",
+     "default": {
+      "x": 0.5,
+      "z": 0.5
+     }
+    },
+    {
      "name": "reach",
      "label": "Reach",
      "help": "How far the land reaches from the river's mouth before the sea, as a fraction of the terrain: low, a small delta and open sea; 1, land almost to the far edge.",

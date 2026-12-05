@@ -3,7 +3,7 @@
   "format": 1,
   "id": "massif.river-deltas",
   "name": "River Deltas",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "kind": "graph-template",
   "summary": "River Delta, a node of its own: channels fanning out into the sea, braided islands and small lakes, with five SatMap palettes.",
   "authors": [
