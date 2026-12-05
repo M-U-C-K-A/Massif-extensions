@@ -9,9 +9,13 @@ on:
     branches: [main]
     paths: ["packages/**", "certified.json", "yanked.json", "tools/**", "schema/**"]
   workflow_dispatch:
+  # Every day: the packages' ratings, read from their issues.
+  schedule:
+    - cron: "17 4 * * *"
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: publish
@@ -38,6 +42,8 @@ jobs:
             git -C site rm -rf . >/dev/null
           fi
       - name: Index
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 tools/massif_pkg.py index --site site --dist dist
       - name: Releases
         env:

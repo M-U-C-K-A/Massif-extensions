@@ -761,6 +761,42 @@ def release_tag(pid: str, version: str) -> str:
 # ------------------------------------------------------------------- index
 
 
+def read_ratings(ids: list[str]) -> dict:
+    """Each package's 👍 and 👎, from its issue labelled `rating` (its title
+    the package's id) on the repository, opening the issues still missing.
+    Runs only in the workflow (GITHUB_REPOSITORY and GH_TOKEN set); anywhere
+    else, or when GitHub cannot be reached, no package has a rating."""
+    import urllib.request
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN")
+    if not repo or not token:
+        return {}
+    def call(path: str, body: dict | None = None):
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/{path}", data=json.dumps(body).encode() if body else None, method="POST" if body else "GET")
+        req.add_header("Authorization", f"Bearer {token}")
+        req.add_header("Accept", "application/vnd.github+json")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    out = {}
+    try:
+        page = 1
+        while True:
+            issues = call(f"issues?labels=rating&state=all&per_page=100&page={page}")
+            for i in issues:
+                pid = i["title"].strip()
+                if pid in ids and pid not in out:
+                    out[pid] = {"up": i["reactions"]["+1"], "down": i["reactions"]["-1"], "url": i["html_url"]}
+            if len(issues) < 100:
+                break
+            page += 1
+        for pid in ids:
+            if pid not in out:
+                i = call("issues", {"title": pid, "labels": ["rating"], "body": f"Rate **{pid}** with 👍 or 👎 on this issue: Massif's Workshop shows the share of 👍 once five people have voted. Comments and bug reports are welcome below."})
+                out[pid] = {"up": 0, "down": 0, "url": i["html_url"]}
+    except Exception as e:  # the index is published all the same
+        print(f"::warning::ratings not read: {e}")
+    return out
+
+
 def build_index(site: Path, dist: Path, releases_url: str, pages_url: str, local: bool = False) -> int:
     """Add the packages of the repository that are not in site/index.json yet.
 
@@ -871,6 +907,19 @@ def build_index(site: Path, dist: Path, releases_url: str, pages_url: str, local
         entry["latest"] = latest["version"]
         entry["name"], entry["summary"] = latest["name"], latest["summary"]
         entry["official"] = entry["id"].startswith("massif.")
+    # When each package came out, and how people rate it.
+    ratings = read_ratings(sorted(by_id))
+    for entry in by_id.values():
+        dates = [v["published"] for v in entry["versions"] if v.get("published")]
+        if dates:
+            entry["created"] = min(dates)
+        entry.pop("rating", None)
+        r = ratings.get(entry["id"])
+        if r:
+            entry["votes"] = r["up"] + r["down"]
+            if entry["votes"]:
+                entry["rating"] = round(r["up"] / entry["votes"], 3)
+            entry["rate"] = r["url"]
     index = {"format": FORMAT, "generated": now, "packages": sorted(by_id.values(), key=lambda p: p["id"])}
     site.mkdir(parents=True, exist_ok=True)
     index_path.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
