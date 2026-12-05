@@ -11,7 +11,7 @@ Once installed:
   a drainage network grown on the plain turned upside down (so that it
   gathers at the river's mouth and fans out towards the sea), its channels
   cut into the plain, and the water let in at one level. Its settings:
-  **Rotation** (which way the delta opens), **Reach** (how far the land
+  **Rotation** (which way the delta opens), **Centre** (where on the map it lies), **Reach** (how far the land
   reaches toward the sea), **Land height**, **Sea depth**, **Channel depth**,
   **Channel width**, **Branches**, **Lagoons** and **Seed**.
   Connect its **Water** to the Map Output's Water: every channel and lake
