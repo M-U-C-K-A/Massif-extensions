@@ -1,7 +1,7 @@
 {
   "label": "Sea Cliffs",
   "category": "Shapes",
-  "summary": "Sheer sea cliffs along a ragged coast, a shingle beach at their foot and tapering sea stacks standing off them, as \u00c9tretat, Big Sur or the Twelve Apostles.",
+  "summary": "Sheer sea cliffs along a ragged coast, a rolling clifftop, a beach at their foot and sea stacks of layered rock off them, as \u00c9tretat, Big Sur or the Twelve Apostles.",
   "outputs": [
     {
       "name": "height",
@@ -32,6 +32,22 @@
       "min": -180,
       "max": 180,
       "unit": "degrees"
+    },
+    {
+      "name": "reach",
+      "label": "Reach",
+      "help": "How far the coast juts out into the sea: higher, capes and headlands reach further out; lower, the sea bites deeper into the land.",
+      "targets": [
+        "reachc.value"
+      ],
+      "category": "Shape",
+      "default": 0,
+      "min": -0.3,
+      "max": 0.3,
+      "soft": [
+        -0.2,
+        0.2
+      ]
     },
     {
       "name": "steepness",
@@ -86,17 +102,17 @@
     {
       "name": "hills",
       "label": "Hills",
-      "help": "How much the land rolls on top of the cliffs, in blocks.",
+      "help": "How much the clifftop rolls in swells and dips, in blocks; it also rises gently inland.",
       "targets": [
         "hills.height"
       ],
       "category": "Shape",
-      "default": 12,
+      "default": 32,
       "min": 0,
       "max": 80,
       "soft": [
         0,
-        40
+        60
       ],
       "unit": "blocks"
     },
@@ -111,7 +127,11 @@
         "hills.seed",
         "cells.seed",
         "rag.seed",
-        "wear.seed"
+        "wear.seed",
+        "cw.seed",
+        "brk.seed",
+        "lean.seed",
+        "beds.seed"
       ]
     }
   ],
@@ -139,16 +159,6 @@
         "base": -0.225,
         "scale": 380,
         "seed": 11
-      }
-    },
-    "f0": {
-      "type": "combine.blend@2",
-      "params": {
-        "mode": "add"
-      },
-      "inputs": {
-        "in.a": "rg",
-        "in.b": "wander"
       }
     },
     "f": {
@@ -202,10 +212,11 @@
     "hills": {
       "type": "noise.fbm",
       "params": {
-        "height": 12,
-        "base": 0,
-        "scale": 300,
-        "seed": 13
+        "height": 32,
+        "base": -12,
+        "scale": 140,
+        "seed": 13,
+        "octaves": 4
       }
     },
     "top0": {
@@ -214,8 +225,8 @@
         "mode": "add"
       },
       "inputs": {
-        "in.a": "wall",
-        "in.b": "hills"
+        "in.a": "top0a",
+        "in.b": "riseh"
       }
     },
     "top": {
@@ -283,11 +294,11 @@
     "near": {
       "type": "mask.threshold",
       "params": {
-        "at": 0.17,
-        "softness": 0.12
+        "at": 0.22,
+        "softness": 0.035
       },
       "inputs": {
-        "mask": "cells"
+        "mask": "cw"
       }
     },
     "disc": {
@@ -345,9 +356,9 @@
     "rag": {
       "type": "noise.fbm",
       "params": {
-        "height": 0.7,
-        "base": 0.45,
-        "scale": 40,
+        "height": 1.0,
+        "base": 0.15,
+        "scale": 90,
         "seed": 16
       }
     },
@@ -358,7 +369,7 @@
       },
       "inputs": {
         "in.a": "stackm",
-        "in.b": "rag"
+        "in.b": "rag2"
       }
     },
     "stackh": {
@@ -388,7 +399,7 @@
       },
       "inputs": {
         "in.a": "ground",
-        "in.b": "stacks"
+        "in.b": "beds"
       }
     },
     "wear": {
@@ -419,6 +430,111 @@
       },
       "inputs": {
         "in": "grad"
+      }
+    },
+    "fa": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "rg",
+        "in.b": "wander"
+      }
+    },
+    "reachc": {
+      "type": "pattern.constant",
+      "params": {
+        "value": 0
+      }
+    },
+    "f0": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "fa",
+        "in.b": "reachc"
+      }
+    },
+    "rise": {
+      "type": "pattern.constant",
+      "params": {
+        "value": 18
+      }
+    },
+    "riseh": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "multiply"
+      },
+      "inputs": {
+        "in.a": "rg",
+        "in.b": "rise"
+      }
+    },
+    "top0a": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "wall",
+        "in.b": "hills"
+      }
+    },
+    "cw": {
+      "type": "adjust.warp",
+      "params": {
+        "amount": 10,
+        "scale": 25,
+        "seed": 18
+      },
+      "inputs": {
+        "in": "cells"
+      }
+    },
+    "brk": {
+      "type": "noise.fbm",
+      "params": {
+        "height": 0.18,
+        "base": -0.06,
+        "scale": 11,
+        "seed": 19
+      }
+    },
+    "rag2": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "rag",
+        "in.b": "brk"
+      }
+    },
+    "lean": {
+      "type": "adjust.warp",
+      "params": {
+        "amount": 5,
+        "scale": 14,
+        "seed": 20
+      },
+      "inputs": {
+        "in": "stacks"
+      }
+    },
+    "beds": {
+      "type": "adjust.stratify",
+      "params": {
+        "layers": 9,
+        "strength": 0.8,
+        "tilt": 0,
+        "seed": 21
+      },
+      "inputs": {
+        "in": "lean"
       }
     }
   }
