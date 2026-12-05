@@ -1,10 +1,36 @@
 {
  "format": 1,
- "generated": "2026-12-05T16:53:47Z",
+ "generated": "2026-12-05T20:29:55Z",
  "packages": [
   {
    "id": "massif.caldera",
    "versions": [
+    {
+     "version": "1.0.11",
+     "name": "Caldera",
+     "summary": "Caldera, a node of its own: a wide caldera with a flat floor, gullied walls and sharp ridges around, plus a SatMap palette.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.caldera-v1.0.11/massif.caldera-1.0.11.zip",
+     "sha256": "4d176bb0fa9de8e64ace00ae154536807811520b997f64f627d187881afab225",
+     "size": 1693253,
+     "published": "2026-12-05T20:29:55Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.11/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.11/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.11/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.11/previews-3.jpg"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.11/cover.jpg",
+      "facts": [
+       "Caldera node",
+       "1 palette"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.0.11/README.md",
+     "certified": false,
+     "yanked": false
+    },
     {
      "version": "1.0.10",
      "name": "Caldera",
@@ -264,7 +290,7 @@
     "node"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.0.10",
+   "latest": "1.0.11",
    "name": "Caldera",
    "summary": "Caldera, a node of its own: a wide caldera with a flat floor, gullied walls and sharp ridges around, plus a SatMap palette.",
    "official": true
@@ -351,6 +377,32 @@
   {
    "id": "massif.coastal-cliffs",
    "versions": [
+    {
+     "version": "1.0.4",
+     "name": "Coastal Cliffs",
+     "summary": "Sea Cliffs, a node of its own: sheer walls, a beach at their foot and sea stacks, with a Steepness setting and three SatMap palettes.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.coastal-cliffs-v1.0.4/massif.coastal-cliffs-1.0.4.zip",
+     "sha256": "f30d01dc5e1a23a63bc093686240817ff3e2760de248c2e096f442bd88dcf7f2",
+     "size": 789673,
+     "published": "2026-12-05T20:29:55Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.4/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.4/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.4/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.4/previews-3.jpg"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.4/cover.jpg",
+      "facts": [
+       "Sea Cliffs node",
+       "3 palettes"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.coastal-cliffs/1.0.4/README.md",
+     "certified": false,
+     "yanked": false
+    },
     {
      "version": "1.0.3",
      "name": "Coastal Cliffs",
@@ -470,7 +522,7 @@
     "node"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.0.3",
+   "latest": "1.0.4",
    "name": "Coastal Cliffs",
    "summary": "Sea Cliffs, a node of its own: sheer walls, a beach at their foot and sea stacks, with a Steepness setting and three SatMap palettes.",
    "official": true
@@ -478,6 +530,32 @@
   {
    "id": "massif.fjords",
    "versions": [
+    {
+     "version": "1.0.4",
+     "name": "Fjords",
+     "summary": "Fjord, a node of its own: deep U-shaped troughs flooded by the sea between steep mountains, and three SatMap palettes.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.fjords-v1.0.4/massif.fjords-1.0.4.zip",
+     "sha256": "53731c50511be868ba5b9a5e685646d696e715488f7863a8e3e69d0adbdfc273",
+     "size": 1056434,
+     "published": "2026-12-05T20:29:55Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.4/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.4/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.4/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.4/previews-3.jpg"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.4/cover.jpg",
+      "facts": [
+       "Fjord node",
+       "3 palettes"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.fjords/1.0.4/README.md",
+     "certified": false,
+     "yanked": false
+    },
     {
      "version": "1.0.3",
      "name": "Fjords",
@@ -598,7 +676,7 @@
     "norway"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.0.3",
+   "latest": "1.0.4",
    "name": "Fjords",
    "summary": "Fjord, a node of its own: deep U-shaped troughs flooded by the sea between steep mountains, and three SatMap palettes.",
    "official": true
@@ -752,6 +830,32 @@
    "id": "massif.river-deltas",
    "versions": [
     {
+     "version": "1.0.4",
+     "name": "River Deltas",
+     "summary": "River Delta, a node of its own: channels fanning out into the sea, braided islands and small lakes, with five SatMap palettes.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.river-deltas-v1.0.4/massif.river-deltas-1.0.4.zip",
+     "sha256": "8c84385106d319885e016bf485cc39b93ddaf8ce151f1d56278532333f6d554b",
+     "size": 1591498,
+     "published": "2026-12-05T20:29:55Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.4/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.4/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.4/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.4/previews-3.jpg"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.4/cover.jpg",
+      "facts": [
+       "River Delta node",
+       "5 palettes"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.river-deltas/1.0.4/README.md",
+     "certified": false,
+     "yanked": false
+    },
+    {
      "version": "1.0.3",
      "name": "River Deltas",
      "summary": "River Delta, a node of its own: channels fanning out into the sea, braided islands and small lakes, with five SatMap palettes.",
@@ -871,7 +975,7 @@
     "satellite"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.0.3",
+   "latest": "1.0.4",
    "name": "River Deltas",
    "summary": "River Delta, a node of its own: channels fanning out into the sea, braided islands and small lakes, with five SatMap palettes.",
    "official": true
