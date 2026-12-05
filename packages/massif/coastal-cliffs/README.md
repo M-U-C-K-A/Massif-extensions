@@ -10,7 +10,8 @@ Once installed:
   nodes**. Open it to see how it is made: a coast wandering into capes and
   bays, a plateau raised behind it with a beach at its foot, stacks of rock
   of uneven height off the shore, and the whole worn back to its steepest
-  slope, the fallen rock lying as scree. Its settings: **Steepness** (80°
+  slope, the fallen rock lying as scree. Its settings: **Rotation** (which way the sea
+  lies), **Steepness** (80°
   sheer walls, 40° crumbling slopes), **Cliff height**, **Stacks** (how far
   out they stand), **Hills** and **Seed**. Arches and overhangs are not made:
   a height field cannot hold them.
