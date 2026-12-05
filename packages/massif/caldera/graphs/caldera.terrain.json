@@ -139,7 +139,7 @@
     {
      "name": "lake",
      "label": "Lake level",
-     "help": "How deep the crater lake stands over the caldera's floor, in blocks; 0 leaves the floor dry and green. Connect Water to the Map Output's Water.",
+     "help": "How high the crater lake's water stands over the caldera's floor, in blocks; 0 leaves the floor dry. The lake is water, not ground: it shows once the node's Water goes to the Map Output's Water (Height alone keeps the floor).",
      "targets": [
       "lake_d.value"
      ],
@@ -172,14 +172,14 @@
     },
     {
      "name": "gullies",
-     "label": "Gullies",
-     "help": "How deep the fine gullies cut every slope.",
+     "label": "Rills",
+     "help": "How deep the fine rills cut every slope, a few blocks apart, as rain leaves them: 0 smooth flanks, 4 deeply furrowed. Seen up close; from afar the slopes only look rougher.",
      "targets": [
       "micro.strength"
      ],
      "default": 1.8,
      "min": 0,
-     "max": 10,
+     "max": 6,
      "soft": [
       0,
       4
@@ -298,7 +298,7 @@
      },
      "params": {
       "duration": 2.5,
-      "scale": 10,
+      "scale": 14,
       "downcutting": 0.6,
       "removal": 0.35,
       "seed": 6
@@ -313,7 +313,7 @@
       "strength": 1.8,
       "scale": 8,
       "debris": 0.4,
-      "steps": 16,
+      "steps": 8,
       "seed": 7
      }
     },

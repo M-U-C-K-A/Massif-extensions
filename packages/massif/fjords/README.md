@@ -10,7 +10,9 @@ Once installed:
   mountains, their rivers' valleys scoured by the ice into deep, wide,
   flat-floored troughs, and the sea let in. **Steepness** is the walls'
   angle: about 75° for sheer walls dropping straight into the water, 35° for
-  smooth slopes; **Depth**, **Width** and **Mountains** shape the rest.
+  smooth slopes; **Depth** how far the troughs are scoured, even below the sea's floor,
+  **Width** how wide they are, **Mountains** how high the land rises and
+  **Sea** how far the sea comes in among them.
   Connect its **Water** to the Map Output's Water, and its Flow, Wear and
   Deposition to a SatMap.
 - **Three SatMap palettes**, the climate: pick one in SatMap's **Palette** list under

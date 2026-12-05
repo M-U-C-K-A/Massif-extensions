@@ -11,7 +11,7 @@ Once installed:
   added, two passes of rivers, fine gullies and rock slides, and the floor
   levelled. Its settings: **Size** (0 to 1; 0.45 suits a 4096-block terrain, 1 fills it), **Depth**
   (how far the floor lies under the rim), **Lake** (water over the floor; 0
-  leaves it dry), **Erosion** (how long the rivers cut), **Gullies** and
+  leaves it dry), **Erosion** (how long the rivers cut), **Rills** (the fine furrows on every slope) and
   **Seed**. Connect its **Water** to the Map Output's Water for the lake.
 - **Volcanic Haze** is a SatMap palette: pick it in SatMap's **Palette**
   list under *From the Workshop*, or in the Node Library under Caldera as

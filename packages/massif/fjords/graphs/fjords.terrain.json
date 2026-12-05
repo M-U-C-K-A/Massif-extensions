@@ -111,11 +111,11 @@
      ],
      "default": 70,
      "min": 20,
-     "max": 80,
+     "max": 85,
      "category": "Shape",
      "soft": [
       30,
-      78
+      85
      ],
      "unit": "degrees"
     },
@@ -127,12 +127,12 @@
       "ice.depth"
      ],
      "default": 260,
-     "min": 40,
-     "max": 600,
+     "min": 20,
+     "max": 800,
      "category": "Shape",
      "soft": [
-      120,
-      400
+      80,
+      500
      ],
      "unit": "blocks"
     },
@@ -144,12 +144,12 @@
       "ice.width"
      ],
      "default": 220,
-     "min": 40,
-     "max": 1000,
+     "min": 30,
+     "max": 1200,
      "category": "Shape",
      "soft": [
-      100,
-      500
+      80,
+      700
      ],
      "unit": "blocks"
     },
@@ -161,12 +161,29 @@
       "m.height"
      ],
      "default": 460,
-     "min": 100,
-     "max": 800,
+     "min": 60,
+     "max": 600,
      "category": "Shape",
      "soft": [
-      250,
-      600
+      150,
+      450
+     ],
+     "unit": "blocks"
+    },
+    {
+     "name": "sea",
+     "label": "Sea",
+     "help": "How far the sea comes in, in blocks the whole relief is lowered by: higher, longer fjords reaching further inland and more islands; lower, more land.",
+     "targets": [
+      "drop.value"
+     ],
+     "category": "Shape",
+     "default": 90,
+     "min": 0,
+     "max": 250,
+     "soft": [
+      20,
+      180
      ],
      "unit": "blocks"
     },
@@ -204,7 +221,7 @@
      }
     },
     "ice": {
-     "type": "ice.valleys",
+     "type": "ice.valleys@2",
      "inputs": {
       "height": "er.height"
      },

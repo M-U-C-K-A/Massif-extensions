@@ -21,19 +21,83 @@
   ],
   "exposed": [
     {
+      "name": "rotation",
+      "label": "Rotation",
+      "help": "Which way the delta opens, in degrees clockwise: 0 the river comes from the south edge and the delta opens to the north, 90 it comes from the west and opens to the east, 180 it opens to the south.",
+      "targets": [
+        "rt.rotate",
+        "rc.rotate"
+      ],
+      "category": "Shape",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "unit": "degrees"
+    },
+    {
+      "name": "reach",
+      "label": "Reach",
+      "help": "How far the land reaches from the river's mouth before the sea, as a fraction of the terrain: low, a small delta and open sea; 1, land almost to the far edge.",
+      "targets": [
+        "coast.at"
+      ],
+      "category": "Shape",
+      "default": 0.65,
+      "min": 0.15,
+      "max": 1.0,
+      "soft": [
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "name": "land",
+      "label": "Land height",
+      "help": "How high the delta stands over the sea at the river's mouth, in blocks; it falls gently to the coast.",
+      "targets": [
+        "rise.value"
+      ],
+      "category": "Shape",
+      "default": 3,
+      "min": 0,
+      "max": 40,
+      "soft": [
+        0,
+        20
+      ],
+      "unit": "blocks"
+    },
+    {
+      "name": "sea",
+      "label": "Sea depth",
+      "help": "How deep the sea is off the delta, in blocks.",
+      "targets": [
+        "sea_d.value"
+      ],
+      "category": "Shape",
+      "default": 8,
+      "min": 1,
+      "max": 40,
+      "soft": [
+        2,
+        24
+      ],
+      "unit": "blocks"
+    },
+    {
       "name": "depth",
       "label": "Channel depth",
-      "help": "How deep the largest channels are cut into the delta, in blocks; the smallest are shallower.",
+      "help": "How deep the channels are under the sea's level, in blocks: every channel holds water.",
       "targets": [
         "cut.value"
       ],
       "category": "Shape",
-      "default": 24,
-      "min": 4,
-      "max": 60,
+      "default": 4,
+      "min": 1,
+      "max": 40,
       "soft": [
-        8,
-        40
+        1,
+        16
       ],
       "unit": "blocks"
     },
@@ -45,12 +109,12 @@
         "wide.radius"
       ],
       "category": "Shape",
-      "default": 10,
+      "default": 8,
       "min": 2,
-      "max": 40,
+      "max": 20,
       "soft": [
-        4,
-        20
+        3,
+        14
       ],
       "unit": "blocks"
     },
@@ -64,26 +128,27 @@
       "category": "Shape",
       "default": 0.25,
       "min": 0,
-      "max": 1,
+      "max": 0.6,
       "soft": [
-        0.1,
-        0.6
+        0.05,
+        0.5
       ]
     },
     {
-      "name": "lakes",
-      "label": "Lakes",
-      "help": "How bumpy the delta's ground is: higher, more small lakes between the channels, in blocks.",
+      "name": "lagoons",
+      "label": "Lagoons",
+      "help": "How many lagoons and ponds lie between the channels: 0 none, higher more and larger, as deep as this many blocks.",
       "targets": [
-        "bumps.height"
+        "la.height",
+        "lb.height"
       ],
       "category": "Shape",
-      "default": 8,
+      "default": 4,
       "min": 0,
-      "max": 24,
+      "max": 20,
       "soft": [
-        2,
-        14
+        0,
+        10
       ],
       "unit": "blocks"
     },
@@ -92,15 +157,17 @@
       "label": "Seed",
       "help": "Another seed gives other channels and islands.",
       "targets": [
-        "bumps.seed",
-        "plain.seed",
+        "la.seed",
+        "lb.seed",
+        "rtw.seed",
+        "isl.seed",
         "rough.seed",
         "flow.seed"
       ]
     }
   ],
   "nodes": {
-    "fan": {
+    "t": {
       "type": "pattern.gradient",
       "params": {
         "kind": "radial",
@@ -111,55 +178,194 @@
           },
           {
             "x": 0.5,
-            "z": 0.3
+            "z": 0.0
           }
         ],
-        "base": 66,
-        "height": -12,
-        "profile": [
-          [
-            0,
-            0
-          ],
-          [
-            0.6,
-            0.45
-          ],
-          [
-            1,
-            1
-          ]
-        ]
+        "base": 0,
+        "height": 1
       }
     },
-    "bumps": {
+    "rt": {
+      "type": "adjust.transform@2",
+      "params": {
+        "rotate": 0
+      },
+      "inputs": {
+        "in": "t"
+      }
+    },
+    "rtw": {
+      "type": "adjust.warp",
+      "params": {
+        "amount": 260,
+        "scale": 900,
+        "seed": 3
+      },
+      "inputs": {
+        "in": "rt"
+      }
+    },
+    "isl": {
       "type": "noise.fbm",
       "params": {
-        "height": 8,
-        "base": -4,
-        "scale": 260,
-        "seed": 3
+        "height": 0.16,
+        "base": -0.08,
+        "scale": 140,
+        "seed": 5
       }
     },
-    "plain0": {
+    "rti": {
       "type": "combine.blend@2",
       "params": {
         "mode": "add"
       },
       "inputs": {
-        "in.a": "fan",
-        "in.b": "bumps"
+        "in.a": "rtw",
+        "in.b": "isl"
+      }
+    },
+    "coast": {
+      "type": "mask.threshold",
+      "params": {
+        "at": 0.65,
+        "softness": 0.02
+      },
+      "inputs": {
+        "mask": "rti"
+      }
+    },
+    "landm": {
+      "type": "mask.invert",
+      "inputs": {
+        "mask": "coast"
+      }
+    },
+    "near": {
+      "type": "mask.invert",
+      "inputs": {
+        "mask": "rt"
+      }
+    },
+    "rise": {
+      "type": "pattern.constant",
+      "params": {
+        "value": 3
+      }
+    },
+    "riseh": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "multiply"
+      },
+      "inputs": {
+        "in.a": "near",
+        "in.b": "rise"
+      }
+    },
+    "la": {
+      "type": "noise.fbm",
+      "params": {
+        "height": 4,
+        "base": 0,
+        "scale": 260,
+        "seed": 3
+      }
+    },
+    "lb": {
+      "type": "noise.fbm",
+      "params": {
+        "height": 4,
+        "base": 0,
+        "scale": 170,
+        "seed": 3
+      }
+    },
+    "lakes": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "subtract"
+      },
+      "inputs": {
+        "in.a": "la",
+        "in.b": "lb"
+      }
+    },
+    "top0": {
+      "type": "pattern.constant",
+      "params": {
+        "value": 63
+      }
+    },
+    "top1": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "top0",
+        "in.b": "riseh"
+      }
+    },
+    "top": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "top1",
+        "in.b": "lakes"
+      }
+    },
+    "level": {
+      "type": "pattern.constant",
+      "params": {
+        "value": 62
+      }
+    },
+    "sea_d": {
+      "type": "pattern.constant",
+      "params": {
+        "value": 8
+      }
+    },
+    "floor": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "subtract"
+      },
+      "inputs": {
+        "in.a": "level",
+        "in.b": "sea_d"
+      }
+    },
+    "diff": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "subtract"
+      },
+      "inputs": {
+        "in.a": "top",
+        "in.b": "floor"
+      }
+    },
+    "landd": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "multiply"
+      },
+      "inputs": {
+        "in.a": "landm",
+        "in.b": "diff"
       }
     },
     "plain": {
-      "type": "adjust.warp",
-      "inputs": {
-        "in": "plain0"
-      },
+      "type": "combine.blend@2",
       "params": {
-        "amount": 260,
-        "scale": 900,
-        "seed": 3
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "floor",
+        "in.b": "landd"
       }
     },
     "cone": {
@@ -180,6 +386,15 @@
         "height": 300
       }
     },
+    "rc": {
+      "type": "adjust.transform@2",
+      "params": {
+        "rotate": 0
+      },
+      "inputs": {
+        "in": "cone"
+      }
+    },
     "rough": {
       "type": "noise.fbm",
       "params": {
@@ -194,33 +409,73 @@
         "mode": "add"
       },
       "inputs": {
-        "in.a": "cone",
+        "in.a": "rc",
         "in.b": "rough"
       }
     },
     "flow": {
       "type": "water.flow",
-      "inputs": {
-        "height": "inv"
-      },
       "params": {
         "spread": 0.25,
         "seed": 3
+      },
+      "inputs": {
+        "height": "inv"
       }
     },
     "wide": {
       "type": "adjust.blur",
+      "params": {
+        "radius": 8
+      },
       "inputs": {
         "in": "flow"
-      },
-      "params": {
-        "radius": 10
       }
     },
     "cut": {
       "type": "pattern.constant",
       "params": {
-        "value": 24
+        "value": 4
+      }
+    },
+    "chan": {
+      "type": "mask.threshold",
+      "params": {
+        "at": 0.06,
+        "softness": 0.04
+      },
+      "inputs": {
+        "mask": "wide"
+      }
+    },
+    "lift": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "add"
+      },
+      "inputs": {
+        "in.a": "top",
+        "in.b": "cut"
+      }
+    },
+    "low": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "subtract"
+      },
+      "inputs": {
+        "in.a": "lift",
+        "in.b": "level"
+      }
+    },
+    "dig0": {
+      "type": "combine.blend@2",
+      "params": {
+        "mode": "multiply"
+      },
+      "inputs": {
+        "in.a": "chan",
+        "in.b": "low"
       }
     },
     "dig": {
@@ -229,8 +484,8 @@
         "mode": "multiply"
       },
       "inputs": {
-        "in.a": "wide",
-        "in.b": "cut"
+        "in.a": "dig0",
+        "in.b": "landm"
       }
     },
     "land": {
@@ -245,12 +500,12 @@
     },
     "sea": {
       "type": "water.sea",
-      "inputs": {
-        "height": "land"
-      },
       "params": {
         "level": 62,
         "connected": false
+      },
+      "inputs": {
+        "height": "land"
       }
     }
   }

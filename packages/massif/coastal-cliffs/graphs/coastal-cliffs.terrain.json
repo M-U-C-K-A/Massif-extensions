@@ -99,6 +99,19 @@
    ],
    "exposed": [
     {
+     "name": "rotation",
+     "label": "Rotation",
+     "help": "Which way the sea lies, in degrees clockwise: 0 the sea to the south and the land to the north, 90 the sea to the west, 180 to the north.",
+     "targets": [
+      "rg.rotate"
+     ],
+     "category": "Shape",
+     "default": 0,
+     "min": -180,
+     "max": 180,
+     "unit": "degrees"
+    },
+    {
      "name": "steepness",
      "label": "Steepness",
      "help": "How steep the cliffs stand, in degrees: 80 sheer walls dropping into the sea, 40 slopes of crumbling rock.",
@@ -108,10 +121,10 @@
      "category": "Shape",
      "default": 78,
      "min": 20,
-     "max": 80,
+     "max": 85,
      "soft": [
-      40,
-      80
+      35,
+      85
      ],
      "unit": "degrees"
     },
@@ -124,11 +137,11 @@
      ],
      "category": "Shape",
      "default": 70,
-     "min": 10,
-     "max": 200,
+     "min": 5,
+     "max": 250,
      "soft": [
-      30,
-      120
+      20,
+      160
      ],
      "unit": "blocks"
     },
@@ -158,10 +171,10 @@
      "category": "Shape",
      "default": 12,
      "min": 0,
-     "max": 60,
+     "max": 80,
      "soft": [
       0,
-      30
+      40
      ],
      "unit": "blocks"
     },
@@ -212,7 +225,7 @@
       "mode": "add"
      },
      "inputs": {
-      "in.a": "grad",
+      "in.a": "rg",
       "in.b": "wander"
      }
     },
@@ -475,6 +488,15 @@
      },
      "inputs": {
       "height": "wear.height"
+     }
+    },
+    "rg": {
+     "type": "adjust.transform@2",
+     "params": {
+      "rotate": 0
+     },
+     "inputs": {
+      "in": "grad"
      }
     }
    }
