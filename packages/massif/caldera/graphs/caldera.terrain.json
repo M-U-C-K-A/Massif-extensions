@@ -118,14 +118,14 @@
     {
      "name": "size",
      "label": "Size",
-     "help": "How large the caldera is drawn: 0.45 suits a 4096-block terrain with ridges all around, 1 fills it.",
+     "help": "How large the caldera is drawn, as a share of the terrain: at 1 its rim spans the whole terrain; 0.18 leaves ridges all around.",
      "targets": [
       "cone_s.scale",
       "hole_s.scale",
       "lake_s.scale",
       "bed_s.scale"
      ],
-     "default": 0.45,
+     "default": 0.18,
      "min": 0,
      "max": 1,
      "soft": [
@@ -218,7 +218,7 @@
         "x": 0.5,
         "z": 0.5,
         "height": 320,
-        "radius": 1350
+        "radius": 3372
        }
       ],
       "kind": "caldera",
@@ -263,8 +263,8 @@
         "z": 0.5
        }
       ],
-      "radius": 700,
-      "softness": 260
+      "radius": 1748,
+      "softness": 649
      }
     },
     "hole_s": {
@@ -392,8 +392,8 @@
         "z": 0.5
        }
       ],
-      "radius": 600,
-      "softness": 300
+      "radius": 1499,
+      "softness": 749
      }
     },
     "bed_s": {
@@ -426,8 +426,8 @@
         "z": 0.5
        }
       ],
-      "radius": 820,
-      "softness": 8
+      "radius": 2048,
+      "softness": 20
      }
     },
     "lake_s": {
@@ -456,7 +456,8 @@
       "mask.b": "lake_s.out"
      }
     }
-   }
+   },
+   "version": 2
   }
  }
 }
