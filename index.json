@@ -1,10 +1,36 @@
 {
  "format": 1,
- "generated": "2026-12-12T14:16:34Z",
+ "generated": "2026-12-13T00:07:33Z",
  "packages": [
   {
    "id": "massif.caldera",
    "versions": [
+    {
+     "version": "1.1.1",
+     "name": "Caldera",
+     "summary": "Caldera, a node of its own: a wide caldera with a flat floor, gullied walls and sharp ridges around, plus a SatMap palette.",
+     "massif": ">=1.4.0",
+     "url": "https://github.com/M-U-C-K-A/Massif-extensions/releases/download/massif.caldera-v1.1.1/massif.caldera-1.1.1.zip",
+     "sha256": "616d2e3877a5b24bf61754ec2397c7dca30f62bacfa760677011c3f3f5a15f62",
+     "size": 1693354,
+     "published": "2026-12-13T00:07:33Z",
+     "previews": [
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.1.1/previews-0.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.1.1/previews-1.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.1.1/previews-2.jpg",
+      "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.1.1/previews-3.jpg"
+     ],
+     "cover": {
+      "art": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.1.1/cover.jpg",
+      "facts": [
+       "Caldera node",
+       "1 palette"
+      ]
+     },
+     "readme": "https://m-u-c-k-a.github.io/Massif-extensions/packages/massif.caldera/1.1.1/README.md",
+     "certified": false,
+     "yanked": false
+    },
     {
      "version": "1.1.0",
      "name": "Caldera",
@@ -342,7 +368,7 @@
     "node"
    ],
    "source": "https://github.com/M-U-C-K-A/Massif-extensions",
-   "latest": "1.1.0",
+   "latest": "1.1.1",
    "name": "Caldera",
    "summary": "Caldera, a node of its own: a wide caldera with a flat floor, gullied walls and sharp ridges around, plus a SatMap palette.",
    "official": true
